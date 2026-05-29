@@ -83,29 +83,81 @@ export function RoleFilter({ projects, roleOptions }: RoleFilterProps) {
     visibleProjects[0] ??
     null;
   const gridProjects = visibleProjects.filter((project) => project.slug !== activeFeaturedProject?.slug);
+  const activeRoleLabel =
+    roleOptions.find((role) => role.key === activeRole)?.label ?? roleOptions[0]?.label ?? "";
 
   return (
     <>
       <div className="recruiter-strip">
         <div className="filter-inner">
-          <div className="filter-label">{copy.viewingAsRecruiter}</div>
+          <div className="filter-panel">
+            <div className="filter-copy">
+              <div className="recruiter-badge">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M1.5 12s3.8-7 10.5-7 10.5 7 10.5 7-3.8 7-10.5 7S1.5 12 1.5 12Z"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="3"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                  />
+                </svg>
+                <span>{copy.viewingAsRecruiter}</span>
+              </div>
 
-          <div className="role-tabs" role="tablist" aria-label="Recruiter role filters">
-            {roleOptions.map((role) => {
-              const isActive = activeRole === role.key;
+              <h3 className="filter-heading">{copy.filterHeading}</h3>
+              <p className="filter-helper">{copy.filterHelper}</p>
+            </div>
 
-              return (
-                <button
-                  key={role.key}
-                  type="button"
-                  className={`role-tab${isActive ? " active" : ""}`}
-                  onClick={() => setActiveRole(role.key)}
-                  aria-pressed={isActive}
-                >
-                  {role.label}
-                </button>
-              );
-            })}
+            <div className="filter-controls">
+              <div className="role-tabs" role="tablist" aria-label="Recruiter role filters">
+                {roleOptions.map((role) => {
+                  const isActive = activeRole === role.key;
+
+                  return (
+                    <button
+                      key={role.key}
+                      type="button"
+                      className={`role-tab${isActive ? " active" : ""}`}
+                      onClick={() => setActiveRole(role.key)}
+                      aria-pressed={isActive}
+                    >
+                      <span className="role-tab-dot" aria-hidden="true" />
+                      <span>{role.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="filter-divider" aria-hidden="true" />
+
+              <div className="filter-state">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="3"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                  />
+                  <path
+                    d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22M5.2 5.2l2.5 2.5M16.3 16.3l2.5 2.5M5.2 18.8l2.5-2.5M16.3 7.7l2.5-2.5"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <span className="filter-state-label">{copy.filterCurrent}</span>
+                <strong>{activeRoleLabel}</strong>
+              </div>
+            </div>
           </div>
         </div>
       </div>

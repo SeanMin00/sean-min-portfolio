@@ -57,13 +57,31 @@ export type ProjectDetailVisual = {
   src: string;
   alt: string;
   caption?: string;
+  kind?: "image" | "pdf";
+};
+
+export type ProjectDetailItem = {
+  label: string;
+  value: string;
+};
+
+export type ProjectDetailSection = {
+  title: string;
+  body?: string;
+  bullets?: string[];
+  workflowSteps?: string[];
 };
 
 export type ProjectCaseStudy = {
   title: string;
+  objectiveLabel?: string;
   objective: string;
+  constraintsLabel?: string;
   constraints: string[];
+  approachLabel?: string;
   approach: string[];
+  visual?: ProjectDetailVisual;
+  resultsLabel?: string;
   results: Array<{
     label: string;
     value: string;
@@ -78,6 +96,7 @@ export type Project = {
   kicker: string;
   date: string;
   label: string;
+  cardDetails?: ProjectDetailItem[];
   visualStyle?: "default" | "presentation" | "financial-deck";
   visualSrc?: string;
   visualAlt?: string;
@@ -95,8 +114,12 @@ export type Project = {
   metrics: ProjectMetric[];
   problem: string;
   problemHighlights?: string[];
+  caseStudyOverviewTitle?: string;
+  caseStudyProblemTitle?: string;
   solution: string[];
   detailVisual?: ProjectDetailVisual;
+  detailVisuals?: ProjectDetailVisual[];
+  detailSections?: ProjectDetailSection[];
   caseStudies?: ProjectCaseStudy[];
   results: ProjectResult[];
   learned: string;

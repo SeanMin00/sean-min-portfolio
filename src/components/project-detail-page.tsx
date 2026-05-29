@@ -12,6 +12,39 @@ type ProjectDetailPageProps = {
   project: Project;
 };
 
+function renderDetailVisual(visual: NonNullable<Project["detailVisual"]>, extraClassName = "") {
+  if (visual.kind === "pdf") {
+    const pdfSrc = `${visual.src}#toolbar=0&navpanes=0&scrollbar=0&view=FitH&page=1`;
+
+    return (
+      <figure className={`detail-figure detail-pdf-figure ${extraClassName}`.trim()}>
+        <div className="detail-pdf-shell">
+          <iframe
+            src={pdfSrc}
+            title={visual.alt}
+            className="detail-pdf-frame"
+            loading="lazy"
+          />
+        </div>
+        {visual.caption ? <figcaption>{visual.caption}</figcaption> : null}
+      </figure>
+    );
+  }
+
+  return (
+    <figure className={`detail-figure ${extraClassName}`.trim()}>
+      <Image
+        src={visual.src}
+        alt={visual.alt}
+        className="detail-figure-image"
+        width={1600}
+        height={1000}
+      />
+      {visual.caption ? <figcaption>{visual.caption}</figcaption> : null}
+    </figure>
+  );
+}
+
 function getVisualProps(project: Project) {
   if (project.liveEmbedUrl) {
     return {
@@ -173,6 +206,17 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
                 </div>
               </div>
 
+              {localizedProject.cardDetails?.length ? (
+                <div className="detail-quickfacts">
+                  {localizedProject.cardDetails.map((detail) => (
+                    <div key={`${localizedProject.slug}-${detail.label}`} className="project-card-detail">
+                      <span>{detail.label}</span>
+                      <strong>{detail.value}</strong>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+
               {localizedProject.links.length ? (
                 <div className="project-actions">
                   {localizedProject.links.map((link, index) => (
@@ -195,18 +239,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
             <div className="case-study-layout">
               {localizedProject.detailVisual ? (
                 <aside className="case-study-sidebar">
-                  <figure className="detail-figure sticky-figure">
-                    <Image
-                      src={localizedProject.detailVisual.src}
-                      alt={localizedProject.detailVisual.alt}
-                      className="detail-figure-image"
-                      width={1600}
-                      height={1000}
-                    />
-                    {localizedProject.detailVisual.caption ? (
-                      <figcaption>{localizedProject.detailVisual.caption}</figcaption>
-                    ) : null}
-                  </figure>
+                  {renderDetailVisual(localizedProject.detailVisual, "sticky-figure")}
                 </aside>
               ) : null}
 
@@ -214,7 +247,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
                 <section className="case-study-panel snap-panel">
                   <p className="case-study-index">01</p>
                   <p className="case-study-label">{copy.projectContext}</p>
-                  <h2>{copy.twoOptimizationProblems}</h2>
+                  <h2>{localizedProject.caseStudyOverviewTitle ?? copy.twoOptimizationProblems}</h2>
                   <p className="case-study-copy">{localizedProject.description}</p>
                 </section>
 
@@ -233,7 +266,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
                 <section className="case-study-panel snap-panel">
                   <p className="case-study-index">03</p>
                   <p className="case-study-label">{copy.problems}</p>
-                  <h2>{copy.twoOptimizationProblems}</h2>
+                  <h2>{localizedProject.caseStudyProblemTitle ?? copy.twoOptimizationProblems}</h2>
                   <div className="problem-list">
                     {localizedProject.problemHighlights?.map((item) => (
                       <article key={item} className="problem-card">
@@ -251,12 +284,12 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
 
                     <div className="narrative-stack">
                       <article className="narrative-block">
-                        <h3>{copy.objective}</h3>
+                        <h3>{caseStudy.objectiveLabel ?? copy.objective}</h3>
                         <p>{caseStudy.objective}</p>
                       </article>
 
                       <article className="narrative-block">
-                        <h3>{copy.constraints}</h3>
+                        <h3>{caseStudy.constraintsLabel ?? copy.constraints}</h3>
                         <ul>
                           {caseStudy.constraints.map((constraint) => (
                             <li key={constraint}>{constraint}</li>
@@ -265,7 +298,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
                       </article>
 
                       <article className="narrative-block">
-                        <h3>{copy.approach}</h3>
+                        <h3>{caseStudy.approachLabel ?? copy.approach}</h3>
                         <ul>
                           {caseStudy.approach.map((step) => (
                             <li key={step}>{step}</li>
@@ -273,8 +306,26 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
                         </ul>
                       </article>
 
+                      {caseStudy.visual ? (
+                        <article className="narrative-block">
+                          <h3>{caseStudy.visual.title}</h3>
+                          <figure className="detail-figure case-study-figure">
+                            <Image
+                              src={caseStudy.visual.src}
+                              alt={caseStudy.visual.alt}
+                              className="detail-figure-image"
+                              width={1600}
+                              height={1000}
+                            />
+                            {caseStudy.visual.caption ? (
+                              <figcaption>{caseStudy.visual.caption}</figcaption>
+                            ) : null}
+                          </figure>
+                        </article>
+                      ) : null}
+
                       <article className="narrative-block">
-                        <h3>{copy.result}</h3>
+                        <h3>{caseStudy.resultsLabel ?? copy.result}</h3>
                         <div className="result-rail">
                           {caseStudy.results.map((result) => (
                             <div key={`${caseStudy.title}-${result.label}`} className="result-item">
@@ -327,20 +378,44 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
               {localizedProject.detailVisual ? (
                 <div className="detail-section-grid">
                   <h2>{localizedProject.detailVisual.title}</h2>
-                  <figure className="detail-figure">
-                    <Image
-                      src={localizedProject.detailVisual.src}
-                      alt={localizedProject.detailVisual.alt}
-                      className="detail-figure-image"
-                      width={1600}
-                      height={1000}
-                    />
-                    {localizedProject.detailVisual.caption ? (
-                      <figcaption>{localizedProject.detailVisual.caption}</figcaption>
-                    ) : null}
-                  </figure>
+                  {renderDetailVisual(localizedProject.detailVisual)}
                 </div>
               ) : null}
+
+              {localizedProject.detailVisuals?.map((visual) => (
+                <div key={`${localizedProject.slug}-${visual.title}`} className="detail-section-grid">
+                  <h2>{visual.title}</h2>
+                  {renderDetailVisual(visual)}
+                </div>
+              ))}
+
+              {localizedProject.detailSections?.map((section) => (
+                <div key={`${localizedProject.slug}-${section.title}`} className="detail-section-grid">
+                  <h2>{section.title}</h2>
+                  <div className="detail-section-content">
+                    {section.body ? <p>{section.body}</p> : null}
+                    {section.bullets?.length ? (
+                      <ul>
+                        {section.bullets.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    ) : null}
+                    {section.workflowSteps?.length ? (
+                      <div className="workflow-flow" aria-label={`${section.title} workflow`}>
+                        {section.workflowSteps.map((step, index) => (
+                          <div key={`${section.title}-${step}`} className="workflow-step">
+                            <span>{step}</span>
+                            {index < section.workflowSteps!.length - 1 ? (
+                              <em aria-hidden="true">→</em>
+                            ) : null}
+                          </div>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                </div>
+              ))}
 
               <div className="detail-section-grid">
                 <h2>{copy.result}</h2>

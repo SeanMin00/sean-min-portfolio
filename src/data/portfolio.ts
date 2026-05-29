@@ -83,23 +83,24 @@ export const portfolio: PortfolioData = {
   ],
   skillGroups: [
     {
-      title: "Data & Systems",
-      description: "SQL, PostgreSQL, Snowflake, MySQL, Python, Pandas, NumPy, PySpark, R"
+      title: "Data Analysis",
+      description:
+        "SQL, Python (Pandas, NumPy), Tableau, Power BI, KPI analysis, cohort and funnel analysis, clustering"
     },
     {
-      title: "BI & Reporting",
+      title: "Data Engineering",
       description:
-        "Tableau, Power BI, SAP Analytics Cloud, Excel, Pivot Tables, Power Query, VLOOKUP"
+        "PostgreSQL, Snowflake, MySQL, PySpark, ETL/ELT, API data pipelines, time-series joins, AWS, GCP"
     },
     {
-      title: "Strategy & Operations",
+      title: "Finance & FP&A",
       description:
-        "KPI definition, cohort and funnel analysis, forecasting, variance analysis, product scoping, content strategy"
+        "Excel, forecasting, financial modeling, variance analysis, unit economics, budgeting, scenario analysis"
     },
     {
-      title: "Platforms & Tools",
+      title: "Product & PM",
       description:
-        "AWS, GCP, GitHub, Excel, PowerPoint, Word, Notion, Framer"
+        "MVP scoping, product analytics, cross-functional execution, dashboard storytelling, Jira, GitHub, Notion"
     }
   ],
   contact: {
@@ -153,7 +154,7 @@ export const projects: Project[] = [
     results: [
       { value: "MVP", label: "product scope clarified" },
       { value: "PM + GTM", label: "cross-functional ownership" },
-      { value: "Narrative", label: "positioning aligned to product" }
+      { value: "Positioning", label: "aligned to product direction" }
     ],
     learned:
       "Clink taught me that product work is not just feature brainstorming. Good execution requires clear user definition, disciplined prioritization, strong storytelling, and enough structure for designers and developers to move with confidence.",
@@ -222,6 +223,8 @@ export const projects: Project[] = [
     kicker: "AI Product / Marketplace Strategy",
     date: "2025",
     label: "ROI Prediction -> Matching Logic\nMarket Intelligence Platform",
+    liveEmbedUrl: "https://www.youtube.com/embed/_8sCxu9FHx8?start=4&rel=0",
+    liveEmbedScale: 0.56,
     summary:
       "Built a two-sided AI product concept connecting brands and micro-influencers for cross-border marketing, with workflow design across creator discovery, ROI simulation, and matching.",
     description:
@@ -247,6 +250,22 @@ export const projects: Project[] = [
       "Helped shape a feedback-driven system design so campaign outcomes could improve scoring and match quality over time.",
       "Connected product requirements, analytical logic, and marketplace usability into a more scalable concept for both brands and creators."
     ],
+    detailVisual: {
+      title: "Tech Stack Map",
+      src: "/images/projects/iam/teck_map.avif",
+      alt: "IAM tech stack map",
+      caption:
+        "A structured map of the IAM system, showing how AI product logic, matching workflows, and supporting technical components connect across the platform."
+    },
+    detailVisuals: [
+      {
+        title: "Relationship Map",
+        src: "/images/projects/iam/relationship%20map.avif",
+        alt: "IAM relationship map",
+        caption:
+          "A relationship map showing how manual matching, performance-data accumulation, AI model learning, and automated brand recommendations form a reinforcing data flywheel."
+      }
+    ],
     results: [
       { value: "ROI", label: "simulation before launch" },
       { value: "BI + Matching", label: "workflow-centered platform" },
@@ -254,7 +273,7 @@ export const projects: Project[] = [
     ],
     learned:
       "This project reinforced that strong product strategy often comes from structuring a messy business workflow into decision-ready modules. I learned how to connect analytics logic, marketplace incentives, and user needs into a more coherent AI product concept.",
-    links: []
+    links: [{ label: "Demo Video", href: "https://www.youtube.com/watch?v=_8sCxu9FHx8&t=4s" }]
   },
   {
     slug: "iam-financial-model-and-unit-economics",
@@ -308,48 +327,574 @@ export const projects: Project[] = [
   },
   {
     slug: "customer-review-analysis",
-    title: "Customer Review Analysis",
+    title: "Global Customer Review Data Analysis for CX Diagnosis and Marketing Strategy",
     shortTitle: "Customer Review Analysis",
     kicker: "Customer Analytics / NLP",
-    date: "Oct - Dec 2025",
+    date: "2025",
     label: "Presentation Preview\nCustomer Review Analysis",
     visualStyle: "presentation",
     summary:
-      "Analyzed 131K+ Fashion Nova customer reviews, applied K-Means clustering and sentiment analysis, and translated the findings into product and customer-service recommendations.",
+      "Turning unstructured customer reviews into actionable insights on sentiment, service pain points, and retention opportunities.",
     description:
-      "This project emphasizes data cleaning, segmentation logic, sentiment workflows, and Tableau-based insight delivery rather than visualization alone.",
+      "This project converted large-scale review data into a structured CX-diagnosis workflow, combining sentiment analysis, customer segmentation, and Tableau-based dashboards to support customer-experience and marketing decisions.",
     featured: false,
     featuredRoles: ["data"],
     recruiterNote: "Strong fit for data and analytics recruiters looking for end-to-end analysis.",
     roles: ["data"],
-    stack: ["Python", "K-Means", "NLP", "Tableau"],
+    stack: ["Python", "Pandas", "VADER", "K-Means", "Tableau"],
     ownership: [
-      "Data cleaning and exploratory analysis",
-      "Customer segmentation logic",
-      "Sentiment analysis workflow",
-      "Stakeholder-facing Tableau storytelling"
+      "Fashion Nova review analysis framed as a CX and retention diagnosis project",
+      "Data cleaning, preprocessing, and tokenization for unstructured review text",
+      "VADER sentiment scoring and K-means segmentation analysis",
+      "Business-facing Tableau storytelling for marketing and service recommendations"
     ],
     metrics: [
       { value: "131K+", label: "reviews analyzed" },
-      { value: "30+", label: "countries covered" }
+      { value: "181", label: "countries covered" },
+      { value: "4", label: "actionable customer segments" }
     ],
     problem:
-      "Large-scale customer review data does not naturally turn into clear product or support priorities without rigorous cleaning, segmentation, and text analysis.",
+      "Although a large volume of customer reviews was available, Fashion Nova lacked a structured way to quantify recurring CX issues and prioritize improvements. Complaints around customer service and order fulfillment appeared repeatedly, but were not being translated into actionable insights.",
+    caseStudyOverviewTitle: "CX Diagnosis and Marketing Strategy",
+    caseStudyProblemTitle: "Three insight tracks",
     solution: [
-      "Cleaned and explored 131K+ rows of customer review data.",
-      "Applied K-Means clustering to segment customers by behavior and review patterns.",
-      "Used NLP sentiment analysis to identify recurring positive and negative product themes.",
-      "Built Tableau views that communicated practical recommendations to non-technical stakeholders."
+      "Built a Python and Pandas pipeline for preprocessing, tokenization, and review-data cleaning.",
+      "Applied VADER sentiment analysis to score each review from negative 1 to positive 1.",
+      "Used K-means clustering on Recency, Frequency, and Satisfaction to define actionable customer segments.",
+      "Visualized country-level, issue-level, and service-performance patterns in Tableau dashboards."
+    ],
+    detailVisual: {
+      title: "Global CX Map",
+      src: "/images/projects/customer-review-analysis/customer-service-worldmap.webp",
+      alt: "Customer service performance world map",
+      caption:
+        "A global view of customer-service sentiment patterns, helping highlight where recurring CX issues concentrate across high-volume markets."
+    },
+    problemHighlights: [
+      "Customer Review Sentiment and Rating Analysis",
+      "Customer Segmentation by Behavior and Satisfaction",
+      "Customer Service Performance Analysis"
+    ],
+    caseStudies: [
+      {
+        title: "Insight 1 / Sentiment and Keyword Drivers",
+        objectiveLabel: "Focus",
+        objective:
+          "Identify the key drivers of customer satisfaction and dissatisfaction through sentiment scoring and keyword-level analysis.",
+        constraintsLabel: "What was analyzed",
+        constraints: [
+          "Customer-review text and rating distributions",
+          "Recurring complaint themes such as shipping, refunds, and service interactions",
+          "Positive themes linked to pricing, quality, and ease of use"
+        ],
+        approachLabel: "Method",
+        approach: [
+          "Built a preprocessing and tokenization pipeline for large-scale review text.",
+          "Applied VADER sentiment scoring to assign each review a normalized sentiment value.",
+          "Compared positive and negative review language to isolate operational and product-related drivers."
+        ],
+        visual: {
+          title: "Sentiment and Keyword Analysis",
+          src: "/images/projects/customer-review-analysis/word-analysis.webp",
+          alt: "Word analysis and sentiment drivers",
+          caption:
+            "Keyword and sentiment analysis used to distinguish operational complaints from product-value signals."
+        },
+        resultsLabel: "Insight",
+        results: [
+          {
+            label: "Negative reviews",
+            value: "Shipping / refunds / service",
+            note: "Negative reviews were consistently tied to shipping delays, refunds, and customer-service issues."
+          },
+          {
+            label: "Positive reviews",
+            value: "Pricing / quality / ease of use",
+            note: "Positive feedback emphasized affordability, product quality, and ease of use."
+          },
+          {
+            label: "Takeaway",
+            value: "Operational gap",
+            note: "The analysis revealed a clear gap between product satisfaction and the operational experience around fulfillment and service."
+          }
+        ]
+      },
+      {
+        title: "Insight 2 / Customer Segmentation",
+        objectiveLabel: "Focus",
+        objective:
+          "Cluster customers by behavior and satisfaction to identify which groups matter most for retention and growth.",
+        constraintsLabel: "What was analyzed",
+        constraints: [
+          "Recency of review activity",
+          "Frequency of engagement or review behavior",
+          "Satisfaction signals derived from sentiment and ratings"
+        ],
+        approachLabel: "Method",
+        approach: [
+          "Used K-means clustering on Recency, Frequency, and Satisfaction variables.",
+          "Mapped segment behavior to business-facing retention and churn interpretations.",
+          "Translated segment outputs into actionable marketing and CX priorities."
+        ],
+        visual: {
+          title: "Customer Segmentation",
+          src: "/images/projects/customer-review-analysis/customer-segmentation.avif",
+          alt: "Customer segmentation by behavior and satisfaction",
+          caption:
+            "K-means segmentation used to identify high-priority groups for retention, advocacy, and churn prevention."
+        },
+        resultsLabel: "Insight",
+        results: [
+          {
+            label: "Highest priority",
+            value: "At-risk Frequent Buyers",
+            note: "This segment combined high activity with low satisfaction, making it the most urgent retention risk."
+          },
+          {
+            label: "Retention strength",
+            value: "Loyal Advocates and New Happy Users",
+            note: "These groups showed stronger satisfaction and engagement patterns, indicating retention and advocacy upside."
+          },
+          {
+            label: "Win-back need",
+            value: "Inactive Detractors",
+            note: "This group reflected churned or dissatisfied users who would require targeted win-back strategies."
+          }
+        ]
+      },
+      {
+        title: "Insight 3 / Customer Service Performance",
+        objectiveLabel: "Focus",
+        objective:
+          "Evaluate how customer-service quality varied across regions and determine where operational improvements should be prioritized.",
+        constraintsLabel: "What was analyzed",
+        constraints: [
+          "Sentiment-score distributions by region",
+          "Rating distributions linked to service experience",
+          "High-volume markets such as the United States and Canada"
+        ],
+        approachLabel: "Method",
+        approach: [
+          "Visualized service-related sentiment and rating patterns in Tableau.",
+          "Compared regional distributions to identify where service pain points were concentrated.",
+          "Used review volume and negativity concentration to frame operational priority."
+        ],
+        visual: {
+          title: "Customer Service Performance",
+          src: "/images/projects/customer-review-analysis/customer-service-rating.avif",
+          alt: "Customer service performance analysis",
+          caption:
+            "A service-performance view showing how sentiment and rating distributions reveal recurring operational pain points."
+        },
+        resultsLabel: "Insight",
+        results: [
+          {
+            label: "Negative share",
+            value: "47.1%",
+            note: "Customer service emerged as a major pain point, with 47.1 percent of reviews categorized as negative."
+          },
+          {
+            label: "Regional concentration",
+            value: "U.S. and Canada",
+            note: "Negative service signals were especially concentrated in high-volume markets such as the United States and Canada."
+          },
+          {
+            label: "Business implication",
+            value: "Operational priority",
+            note: "The findings supported prioritizing operational improvements in service-heavy, high-volume regions before broader expansion efforts."
+          }
+        ]
+      }
     ],
     results: [
       { value: "131K+", label: "reviews analyzed" },
-      { value: "NLP", label: "text sentiment workflow" },
-      { value: "Tableau", label: "insight delivery layer" }
+      { value: "181 Countries", label: "global review coverage" },
+      { value: "4 Segments", label: "marketing recommendations" }
     ],
     learned:
-      "This project strengthened my ability to connect raw text data, ML-style analysis, and stakeholder-ready recommendations in one coherent story.",
+      "This project strengthened my ability to turn unstructured customer feedback into structured CX and marketing insights. It also showed how data work becomes more valuable when sentiment, behavior, and regional patterns are translated into business-facing priorities rather than left as isolated analysis outputs.",
     links: [
       { label: "Presentation", href: "https://canva.link/079p19yw6do2jlm" }
+    ]
+  },
+  {
+    slug: "alphatalk-investment-ai-agent",
+    title: "AlphaTalk Investment AI Agent",
+    shortTitle: "AlphaTalk",
+    kicker: "AI Agent / Data Engineering",
+    date: "2025",
+    label: "Market Data -> LLM Signals\nKakaoTalk Delivery",
+    summary:
+      "Built an LLM-powered investment assistant that consolidates quant, fundamental, and news signals into one decision-ready buy or sell recommendation delivered through KakaoTalk.",
+    description:
+      "This project focused on the data pipeline and orchestration layer behind an investment analysis service for Mirae Asset Securities, turning noisy structured and unstructured market inputs into a single actionable output.",
+    featured: false,
+    roles: ["data", "finance"],
+    stack: ["Data Engineering", "LLM Pipeline", "FinBERT", "KakaoTalk"],
+    ownership: [
+      "End-to-end data pipeline design across market, disclosure, and text sources",
+      "Data engineering for ingestion, cleaning, tokenization, and feature generation",
+      "PM ownership of the overall service flow and recommendation logic",
+      "Integration of multi-agent signals into a user-facing decision output"
+    ],
+    metrics: [
+      { value: "Multi-agent", label: "signal aggregation flow" },
+      { value: "KakaoTalk", label: "decision delivery surface" }
+    ],
+    problem:
+      "Retail investors face fragmented signals across price data, disclosures, and market text, making it hard to turn scattered information into a single decision-ready view. The challenge was to build a service that could consolidate those noisy inputs into a concise recommendation users could actually act on.",
+    solution: [
+      "Built an end-to-end pipeline ingesting OHLCV data from yfinance, corporate disclosures from DART OpenAPI, and unstructured text from news, forums, and Reddit.",
+      "Designed the cleaning, tokenization, and feature-generation workflow so structured market indicators and text signals could feed the same analysis layer.",
+      "Applied FinBERT and Korean LLMs such as HyperCLOVA X and KoBERT for sentiment and text understanding across market narratives.",
+      "Aggregated quant, fundamental, and news-agent outputs into a weighted final recommendation and delivered the decision through KakaoTalk."
+    ],
+    results: [
+      { value: "End-to-end", label: "investment data pipeline" },
+      { value: "Weighted", label: "multi-signal decision logic" },
+      { value: "LLM", label: "text understanding layer" }
+    ],
+    learned:
+      "This project strengthened my interest in data engineering because the value of the product depended on building a reliable pipeline before any final recommendation could work. It also showed me how PM ownership and backend data design need to move together when the end product is a decision system.",
+    links: []
+  },
+  {
+    slug: "automatic-portfolio-risk-management",
+    title: "Automatic Portfolio Risk Management",
+    shortTitle: "Portfolio Risk Management",
+    kicker: "Data Engineering / Finance Automation",
+    date: "2025",
+    label: "Inverse Volatility -> Rebalance\nAWS + Upbit API",
+    summary:
+      "Built an automated, timezone-aware crypto portfolio rebalancing system that computes inverse-volatility target weights daily, generates trade adjustments, and logs every decision for reproducible execution.",
+    description:
+      "This personal project focused on the data pipeline and automation layer behind a risk-based portfolio management workflow, combining market data ingestion, volatility modeling, rebalance logic, and deployment-ready scheduling.",
+    featured: false,
+    roles: ["data", "finance"],
+    stack: ["Python", "Upbit API", "AWS", "Portfolio Analytics"],
+    ownership: [
+      "End-to-end rebalancing pipeline design from OHLCV ingestion to trade adjustment output",
+      "Data engineering for rolling-volatility calculation, validation, and logging",
+      "PM ownership of the full system flow and production-oriented automation design",
+      "Risk-based allocation logic for reproducible, auditable portfolio management"
+    ],
+    metrics: [
+      { value: "Daily", label: "automated rebalance cycle" },
+      { value: "20-day", label: "inverse-volatility weighting window" }
+    ],
+    problem:
+      "Crypto portfolios are hard to manage consistently when position sizing, rebalance timing, and trade adjustments are handled manually. The challenge was to build a system that could translate a risk-management rule into a repeatable, auditable workflow rather than relying on ad hoc portfolio decisions.",
+    solution: [
+      "Built a Python-based rebalancing bot using the Upbit API and inverse-volatility weighting so lower 20-day volatility assets received higher target weights.",
+      "Implemented the full workflow: fetch OHLCV data, compute rolling volatility, generate target allocations, and calculate buy or sell adjustments for rebalance.",
+      "Added validation, visualization, and an auditable logging layer that persisted portfolio state and timestamped every rebalance decision.",
+      "Designed the system for production-friendly automation with timezone-aware execution, AWS scheduling options, and environment-variable-based secrets management."
+    ],
+    results: [
+      { value: "Automated", label: "daily rebalance workflow" },
+      { value: "Auditable", label: "state and log persistence" },
+      { value: "Risk-based", label: "allocation framework" }
+    ],
+    learned:
+      "This project reinforced how much good finance automation depends on reliable data engineering. A useful portfolio-management system is not only about the allocation formula, but also about building a workflow that is reproducible, observable, and safe to operate over time.",
+    links: []
+  },
+  {
+    slug: "optimal-order-placement",
+    title: "Optimal Order Placement",
+    shortTitle: "Optimal Order Placement",
+    kicker: "Execution Modeling / Market Microstructure",
+    date: "2025",
+    label: "L1 Data -> Venue Snapshots\nOrder Allocation Backtest",
+    summary:
+      "Implemented and extended the Cont and Kukanov (2013) static order allocation model to backtest optimal parent-order splitting across fragmented venues using historical Level-1 limit order book data.",
+    description:
+      "This personal project focused on execution modeling across fragmented venues, combining market-microstructure logic, back-end data processing, and finance-oriented cost minimization in a reproducible backtest workflow.",
+    featured: false,
+    roles: ["data", "finance"],
+    stack: ["Python", "Data Science", "Backtesting", "Execution Analytics"],
+    ownership: [
+      "End-to-end backtest pipeline from Level-1 preprocessing to venue-snapshot construction",
+      "Execution-cost modeling across market orders, limit orders, fees, rebates, and queue uncertainty",
+      "Parameter tuning for overfill, underfill, and queue-risk penalties",
+      "Baseline comparison against Best Ask, TWAP, and VWAP execution logic"
+    ],
+    metrics: [
+      { value: "L1", label: "limit-order-book data pipeline" },
+      { value: "bps", label: "savings reporting versus baselines" }
+    ],
+    problem:
+      "Executing a large parent order across fragmented venues involves tradeoffs between execution certainty, queue position, fees, rebates, and price improvement. The challenge was to turn that market-microstructure problem into a backtestable allocation framework rather than relying on simple single-venue or naive benchmark execution.",
+    solution: [
+      "Implemented the Cont and Kukanov (2013) static order allocation model to split a parent order into market and limit orders across venues.",
+      "Built an objective function that minimized expected execution cost while penalizing overfills, underfills, and queue-related uncertainty through tunable lambda_over, lambda_under, and theta_queue parameters.",
+      "Delivered an end-to-end workflow covering raw Level-1 preprocessing, venue snapshot construction, brute-force grid-search optimization, and baseline evaluation.",
+      "Ran backtests with parameter tuning and reported total cost, average execution price, and basis-point savings versus Best Ask, TWAP, and VWAP."
+    ],
+    results: [
+      { value: "Static model", label: "Cont and Kukanov execution framework" },
+      { value: "Grid search", label: "allocation optimization workflow" },
+      { value: "Backtested", label: "benchmark comparison pipeline" }
+    ],
+    learned:
+      "This project strengthened my interest in finance-oriented data systems because execution quality depends on both sound modeling and disciplined back-end workflows. It also showed how market microstructure theory becomes much more valuable when translated into a pipeline that can be tuned, stress-tested, and compared against practical benchmarks.",
+    links: []
+  },
+  {
+    slug: "market-news-sentiment-sp500-direction",
+    title: "Market News Sentiment and S&P 500 Return Direction Analysis",
+    shortTitle: "Market News Sentiment Analysis",
+    kicker: "Course Project / Data Science Project",
+    date: "Spring 2026",
+    label: "News API -> Time-Series Merge\nBayesian Logistic Regression",
+    showDetailVisual: false,
+    cardDetails: [
+      { label: "Course", value: "Foundations of Data Science, Spring 2026" },
+      { label: "Institution", value: "NYU Tandon School of Engineering" },
+      { label: "Type", value: "Course Project" },
+      { label: "Role", value: "Individual / Course Project" }
+    ],
+    summary:
+      "Course project analyzing whether macroeconomic news sentiment is associated with next-day S&P 500 return direction through API collection, time-series alignment, and Bayesian logistic regression.",
+    description:
+      "This Spring 2026 Foundations of Data Science project at NYU Tandon explored whether daily macroeconomic news sentiment could help explain next-day S&P 500 direction. I framed it honestly as a course project, but used it to demonstrate API-based data collection, time-series data preparation, leakage-aware feature engineering, and uncertainty-aware statistical modeling.",
+    featured: false,
+    roles: ["data", "finance"],
+    stack: [
+      "Data Analytics",
+      "Finance Analytics",
+      "Bayesian Modeling",
+      "API Data",
+      "Time-Series Analysis"
+    ],
+    ownership: [
+      "Collected article-level macro news sentiment data from an external API and paired it with S&P 500 return data",
+      "Cleaned, normalized, and merged time-series datasets into a model-ready analytical table",
+      "Engineered treatment, control, and outcome variables with next-day alignment to avoid future information leakage",
+      "Built a reproducible Bayesian logistic regression workflow in Google Colab to communicate probability-based insights under uncertainty"
+    ],
+    metrics: [
+      { value: "Course", label: "Foundations of Data Science" },
+      { value: "Spring 2026", label: "NYU Tandon project" }
+    ],
+    problem:
+      "Can daily macroeconomic news sentiment help explain the next-day direction of the S&P 500?",
+    problemHighlights: [
+      "The project tested whether daily macroeconomic news sentiment was associated with next-day S&P 500 direction rather than claiming a production trading signal.",
+      "The core data challenge was turning article-level API output and market time-series data into one clean, date-aligned analytical dataset.",
+      "The modeling challenge was interpreting the relationship under uncertainty without introducing future information leakage."
+    ],
+    solution: [
+      "Collected article-level news sentiment data, aggregated it into daily macro sentiment scores, and merged it with S&P 500 return data.",
+      "Shifted the return variable so today’s sentiment aligned with tomorrow’s market direction, which helped avoid future information leakage during model setup.",
+      "Built a Bayesian logistic regression model in PyMC to estimate whether positive macro news sentiment increased the probability of a positive next-day S&P 500 return.",
+      "Used a reproducible Google Colab workflow to prepare data, fit the model, and communicate uncertainty-aware findings."
+    ],
+    detailVisual: {
+      title: "Project Submission Preview",
+      src: "/images/projects/Data%20Science/FDS_submission.pdf",
+      alt: "Foundations of Data Science course project submission PDF preview",
+      caption:
+        "An A4-style project submission preview showing the analytical framing, workflow, and uncertainty-aware modeling narrative used in the course project.",
+      kind: "pdf"
+    },
+    caseStudyOverviewTitle: "Course Project Overview",
+    caseStudyProblemTitle: "Analytical Question and Data Framing",
+    caseStudies: [
+      {
+        title: "Data Sources and Analytical Dataset",
+        objectiveLabel: "Overview",
+        objective:
+          "Build a clean daily analytical dataset that links macroeconomic news sentiment to next-day S&P 500 direction.",
+        constraintsLabel: "Data sources",
+        constraints: [
+          "Alpha Vantage News Sentiment API",
+          "S&P 500 historical price data",
+          "Article-level sentiment scores",
+          "Daily market return series"
+        ],
+        approachLabel: "Workflow",
+        approach: [
+          "Collected article-level news sentiment data and filtered it to macroeconomic topics relevant to the analytical question.",
+          "Aggregated article-level sentiment into daily macro sentiment scores so the news signal could be aligned with market data.",
+          "Normalized dates and merged the sentiment table with S&P 500 returns to create a model-ready time-series dataset."
+        ],
+        resultsLabel: "DA/DE signal",
+        results: [
+          {
+            label: "Pipeline built",
+            value: "API to analytical dataset",
+            note: "The project demonstrated a full workflow from raw external API output to a cleaned daily table ready for modeling."
+          },
+          {
+            label: "Core relevance",
+            value: "Time-series data preparation",
+            note: "The strongest DA and DE signal in this project was the data alignment work needed before any model could be meaningfully fitted."
+          },
+          {
+            label: "Business framing",
+            value: "Alternative financial data",
+            note: "The dataset design reflected how non-price information can be structured into an analytical finance workflow."
+          }
+        ]
+      },
+      {
+        title: "Feature Engineering and Model Design",
+        objectiveLabel: "Analytical question",
+        objective:
+          "Evaluate whether positive macro news sentiment increased the probability of a positive next-day S&P 500 return.",
+        constraintsLabel: "Feature setup",
+        constraints: [
+          "Treatment: daily macro news sentiment",
+          "Control: same-day S&P 500 return",
+          "Outcome: next-day S&P 500 return direction",
+          "No future information leakage in the time-series setup"
+        ],
+        approachLabel: "Methods",
+        approach: [
+          "Shifted the return variable so that today’s sentiment was aligned with tomorrow’s return direction.",
+          "Used Bayesian logistic regression in PyMC with Pandas and NumPy-based feature preparation.",
+          "Applied posterior predictive checks and probability-based interpretation rather than treating the output as a deterministic forecast."
+        ],
+        resultsLabel: "Modeling takeaway",
+        results: [
+          {
+            label: "Model choice",
+            value: "Bayesian logistic regression",
+            note: "The Bayesian setup helped frame the question as probability estimation under uncertainty rather than simple binary prediction."
+          },
+          {
+            label: "Key control",
+            value: "Leakage-aware alignment",
+            note: "Shifting the return variable was essential because it aligned sentiment with the next-day outcome instead of accidentally using future information."
+          },
+          {
+            label: "Reproducibility",
+            value: "Notebook workflow",
+            note: "The full workflow was built in a reproducible Google Colab environment to keep data preparation and modeling steps transparent."
+          }
+        ]
+      },
+      {
+        title: "Result and Recruiter Takeaway",
+        objectiveLabel: "Interpretation",
+        objective:
+          "Summarize the project honestly as a course project while showing recruiter-relevant data skills.",
+        constraintsLabel: "What I avoided",
+        constraints: [
+          "Did not present the project as a production trading system",
+          "Did not overclaim predictive power from a classroom analysis",
+          "Kept the focus on workflow quality, modeling discipline, and interpretation"
+        ],
+        approachLabel: "Main takeaway",
+        approach: [
+          "Tested whether positive macro news sentiment was associated with a higher probability of a positive next-day S&P 500 return.",
+          "Used the project to show how alternative financial data can be collected, transformed, aligned, and analyzed under uncertainty.",
+          "Framed the outcome as an analytical workflow demonstration with DA and DE relevance rather than a finished alpha engine."
+        ],
+        resultsLabel: "Recruiter signal",
+        results: [
+          {
+            label: "Question tested",
+            value: "macro sentiment versus next-day direction",
+            note: "The project focused on a concrete finance-related question and translated it into a structured statistical workflow."
+          },
+          {
+            label: "Output style",
+            value: "posterior probability interpretation",
+            note: "The key insight was not a bold prediction claim, but an uncertainty-aware analytical framing of the relationship."
+          },
+          {
+            label: "Why it matters",
+            value: "raw API to model-ready dataset",
+            note: "This course project demonstrates my ability to move from raw API and market data to a clean analytical dataset, then use statistical modeling to evaluate a finance-related question under uncertainty."
+          }
+        ]
+      }
+    ],
+    detailSections: [
+      {
+        title: "Data Sources",
+        bullets: [
+          "Alpha Vantage News Sentiment API",
+          "S&P 500 historical price data",
+          "Article-level sentiment scores",
+          "Daily return data"
+        ]
+      },
+      {
+        title: "Data Workflow",
+        workflowSteps: [
+          "News API",
+          "Article-level sentiment data",
+          "Macro-topic filtering",
+          "Daily sentiment aggregation",
+          "S&P 500 return calculation",
+          "Time-series merge",
+          "Next-day return alignment",
+          "Bayesian logistic regression",
+          "Posterior probability interpretation"
+        ]
+      },
+      {
+        title: "Feature Engineering",
+        body:
+          "The project defined daily macro news sentiment as the treatment variable, same-day S&P 500 return as a control, and next-day S&P 500 return direction as the outcome. The return variable was shifted so that today’s news sentiment was aligned with tomorrow’s return direction, which helped avoid future information leakage.",
+        bullets: [
+          "Treatment: daily macro news sentiment",
+          "Control: same-day S&P 500 return",
+          "Outcome: next-day S&P 500 return direction"
+        ]
+      },
+      {
+        title: "Methods",
+        bullets: [
+          "Python",
+          "Pandas",
+          "NumPy",
+          "PyMC",
+          "ArviZ",
+          "Bayesian logistic regression",
+          "Posterior predictive checks",
+          "Time-series data alignment",
+          "Google Colab workflow"
+        ]
+      },
+      {
+        title: "DA/DE Relevance",
+        bullets: [
+          "API-based data collection",
+          "Data cleaning",
+          "Date normalization",
+          "Time-series joins",
+          "Analytical dataset creation",
+          "Feature engineering",
+          "Reproducible notebook workflow",
+          "Model-ready data preparation"
+        ]
+      }
+    ],
+    results: [
+      {
+        value: "Question tested",
+        label: "macro sentiment versus next-day S&P 500 direction"
+      },
+      {
+        value: "Uncertainty-aware",
+        label: "posterior probability interpretation instead of overclaiming prediction"
+      },
+      {
+        value: "End-to-end workflow",
+        label: "API collection to model-ready time-series dataset"
+      }
+    ],
+    learned:
+      "This course project demonstrates my ability to move from raw API and market data to a clean analytical dataset, then use statistical modeling to evaluate a finance-related question under uncertainty.",
+    links: [
+      {
+        label: "Project PDF",
+        href: "/images/projects/Data%20Science/FDS_submission.pdf"
+      }
     ]
   },
   {
@@ -445,6 +990,13 @@ export const projects: Project[] = [
           "Built a Python PuLP model to maximize total exposure quality units.",
           "Solved the model under budget, TV mix, customer reach, and availability constraints."
         ],
+        visual: {
+          title: "Problem 2 Snapshot",
+          src: "/images/projects/linear-programming/pb2.avif",
+          alt: "Advertising media optimization model and output",
+          caption:
+            "A snapshot of the advertising-allocation model for Problem 2, showing media alternatives, PuLP optimization logic, and the final max-exposure output."
+        },
         results: [
           {
             label: "Optimal media mix",
@@ -485,6 +1037,8 @@ export const projects: Project[] = [
     kicker: "AI / Accessibility",
     date: "Mar 2026",
     label: "Live Audio -> AI Alerts\nFastAPI + WebSocket",
+    liveEmbedUrl: "https://www.youtube.com/embed/xyRc75k1rfg?start=6&rel=0",
+    liveEmbedScale: 0.56,
     summary:
       "Built a real-time multi-agent audio pipeline that converts live microphone input into emergency and public-announcement alerts across phone and wearable devices.",
     description:

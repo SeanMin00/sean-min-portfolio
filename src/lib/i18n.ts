@@ -77,22 +77,24 @@ const portfolioKo: Partial<PortfolioData> = {
   ],
   skillGroups: [
     {
-      title: "데이터 & 시스템",
-      description: "SQL, PostgreSQL, Snowflake, MySQL, Python, Pandas, NumPy, PySpark, R"
-    },
-    {
-      title: "BI & 리포팅",
+      title: "데이터 분석",
       description:
-        "Tableau, Power BI, SAP Analytics Cloud, Excel, Pivot Tables, Power Query, VLOOKUP"
+        "SQL, Python (Pandas, NumPy), Tableau, Power BI, KPI 분석, cohort·funnel 분석, clustering"
     },
     {
-      title: "전략 & 운영",
+      title: "데이터 엔지니어링",
       description:
-        "KPI definition, cohort and funnel analysis, forecasting, variance analysis, product scoping, content strategy"
+        "PostgreSQL, Snowflake, MySQL, PySpark, ETL/ELT, API 데이터 파이프라인, 시계열 조인, AWS, GCP"
     },
     {
-      title: "플랫폼 & 툴",
-      description: "AWS, GCP, GitHub, Excel, PowerPoint, Word, Notion, Framer"
+      title: "Finance & FP&A",
+      description:
+        "Excel, forecasting, financial modeling, variance analysis, unit economics, budgeting, scenario analysis"
+    },
+    {
+      title: "프로덕트 & PM",
+      description:
+        "MVP scoping, product analytics, cross-functional execution, dashboard storytelling, Jira, GitHub, Notion"
     }
   ],
   contact: {
@@ -129,7 +131,7 @@ const projectKo: Record<string, ProjectTranslation> = {
     results: [
       { value: "MVP", label: "제품 범위 명확화" },
       { value: "PM + GTM", label: "cross-functional ownership" },
-      { value: "Narrative", label: "제품 포지셔닝 정렬" }
+      { value: "Positioning", label: "제품 방향성과 정렬" }
     ],
     learned:
       "Clink를 통해 제품 업무는 단순한 feature brainstorming이 아니라는 점을 더 분명히 배웠습니다. 좋은 실행은 명확한 사용자 정의, 우선순위 설정, 스토리텔링, 그리고 디자이너와 개발자가 자신 있게 움직일 수 있는 구조를 필요로 합니다.",
@@ -196,13 +198,30 @@ const projectKo: Record<string, ProjectTranslation> = {
       "캠페인 결과가 시간이 지날수록 scoring과 match quality를 개선할 수 있도록 feedback-driven system concept를 설계했습니다.",
       "제품 요구사항, analytical logic, marketplace usability를 연결해 양면 플랫폼으로서 더 확장 가능한 개념으로 정리했습니다."
     ],
+    detailVisual: {
+      title: "기술 스택 맵",
+      src: "/images/projects/iam/teck_map.avif",
+      alt: "IAM 기술 스택 맵",
+      caption:
+        "IAM 플랫폼 전반에서 AI product logic, matching workflow, supporting technical component가 어떻게 연결되는지를 구조적으로 보여주는 맵입니다."
+    },
+    detailVisuals: [
+      {
+        title: "관계 맵",
+        src: "/images/projects/iam/relationship%20map.avif",
+        alt: "IAM 관계 맵",
+        caption:
+          "수동 매칭, 성과 데이터 축적, AI 모델 학습, 자동 추천이 어떻게 연결되어 데이터 플라이휠을 만드는지를 보여주는 관계 맵입니다."
+      }
+    ],
     results: [
       { value: "ROI", label: "사전 시뮬레이션" },
       { value: "BI + Matching", label: "workflow 중심 플랫폼" },
       { value: "Multi-agent", label: "모듈형 시스템 개념" }
     ],
     learned:
-      "이 프로젝트는 강한 제품 전략이 복잡한 비즈니스 워크플로우를 decision-ready module로 구조화하는 데서 나온다는 점을 보여줬습니다. analytics logic, marketplace incentive, user need를 하나의 AI product concept로 연결하는 법을 배웠습니다."
+      "이 프로젝트는 강한 제품 전략이 복잡한 비즈니스 워크플로우를 decision-ready module로 구조화하는 데서 나온다는 점을 보여줬습니다. analytics logic, marketplace incentive, user need를 하나의 AI product concept로 연결하는 법을 배웠습니다.",
+    links: [{ label: "데모 영상", href: "https://www.youtube.com/watch?v=_8sCxu9FHx8&t=4s" }]
   },
   "iam-financial-model-and-unit-economics": {
     title: "IAM 재무 모델 및 유닛 이코노믹스",
@@ -242,36 +261,511 @@ const projectKo: Record<string, ProjectTranslation> = {
     ]
   },
   "customer-review-analysis": {
-    title: "고객 리뷰 분석",
+    title: "CX 진단과 마케팅 전략을 위한 글로벌 고객 리뷰 데이터 분석",
     shortTitle: "고객 리뷰 분석",
     kicker: "고객 분석 / NLP",
-    date: "2025년 10월 - 12월",
+    date: "2025",
     summary:
-      "Fashion Nova 고객 리뷰 13만 1천 건 이상을 분석하고, K-Means clustering과 sentiment analysis를 적용해 제품 및 고객 서비스 개선 인사이트를 도출했습니다.",
+      "비정형 고객 리뷰를 감성, 서비스 pain point, 리텐션 기회에 대한 실행 가능한 인사이트로 전환했습니다.",
     description:
-      "이 프로젝트는 단순한 시각화보다 data cleaning, segmentation logic, sentiment workflow, Tableau 기반 insight delivery에 초점을 맞췄습니다.",
+      "이 프로젝트는 대규모 리뷰 데이터를 구조화된 CX 진단 워크플로우로 전환하는 데 초점을 맞췄으며, sentiment analysis, customer segmentation, Tableau 기반 대시보드를 통해 고객 경험 및 마케팅 의사결정을 지원했습니다.",
     problem:
-      "대규모 고객 리뷰 데이터는 정교한 정제, 세분화, 텍스트 분석 없이 곧바로 제품 또는 고객지원 우선순위로 연결되지 않습니다.",
+      "대량의 고객 리뷰가 존재했지만, Fashion Nova는 반복적으로 나타나는 CX 이슈를 정량화하고 개선 우선순위를 정하는 구조화된 방법이 부족했습니다. 고객 서비스와 주문 처리에 대한 불만이 반복적으로 등장했지만, 실제 실행 가능한 인사이트로 전환되지 못하고 있었습니다.",
+    caseStudyOverviewTitle: "CX 진단과 마케팅 전략",
+    caseStudyProblemTitle: "세 가지 인사이트 트랙",
     ownership: [
-      "데이터 정제와 exploratory analysis",
-      "고객 세분화 로직 설계",
-      "sentiment analysis workflow 구축",
-      "비기술 이해관계자 대상 Tableau 스토리텔링"
+      "Fashion Nova 리뷰 데이터를 CX 및 리텐션 진단 프로젝트로 구조화",
+      "비정형 리뷰 텍스트 전처리, 정제, 토크나이징",
+      "VADER 감성 점수화와 K-means 세분화 분석",
+      "마케팅 및 고객 서비스 의사결정을 위한 Tableau 스토리텔링"
     ],
     solution: [
-      "13만 1천 건 이상의 고객 리뷰 데이터를 정제하고 탐색 분석을 진행했습니다.",
-      "행동 패턴과 리뷰 패턴을 기준으로 고객을 세분화하기 위해 K-Means clustering을 적용했습니다.",
-      "반복적으로 등장하는 긍정/부정 제품 테마를 찾기 위해 NLP sentiment analysis를 사용했습니다.",
-      "비기술 이해관계자도 이해할 수 있도록 practical recommendation 중심의 Tableau view를 제작했습니다."
+      "Python과 Pandas 기반의 전처리, 토크나이징, 리뷰 데이터 정제 파이프라인을 구축했습니다.",
+      "각 리뷰에 대해 -1에서 +1 사이의 점수를 부여하는 VADER sentiment analysis를 적용했습니다.",
+      "Recency, Frequency, Satisfaction 기준으로 K-means clustering을 수행해 실행 가능한 고객 세그먼트를 정의했습니다.",
+      "국가별, 이슈별, 서비스 성과 패턴을 Tableau 대시보드로 시각화했습니다."
+    ],
+    detailVisual: {
+      title: "글로벌 CX 맵",
+      src: "/images/projects/customer-review-analysis/customer-service-worldmap.webp",
+      alt: "고객 서비스 성과 세계 지도",
+      caption:
+        "고객 서비스 감성 패턴을 글로벌 관점에서 시각화해, 고볼륨 시장에서 반복적으로 나타나는 CX 문제를 빠르게 식별할 수 있도록 한 맵입니다."
+    },
+    problemHighlights: [
+      "고객 리뷰 감성과 평점 분석",
+      "행동 및 만족도 기반 고객 세분화",
+      "고객 서비스 성과 분석"
+    ],
+    caseStudies: [
+      {
+        title: "인사이트 1 / 감성과 키워드 드라이버",
+        objectiveLabel: "분석 초점",
+        objective:
+          "감성 점수와 키워드 분석을 통해 고객 만족과 불만족을 유발하는 핵심 요인을 식별합니다.",
+        constraintsLabel: "분석 대상",
+        constraints: [
+          "고객 리뷰 텍스트와 평점 분포",
+          "배송, 환불, 고객 서비스와 관련된 반복 불만 키워드",
+          "가격, 품질, 사용 편의성과 연결된 긍정 키워드"
+        ],
+        approachLabel: "방법",
+        approach: [
+          "대규모 리뷰 텍스트를 위한 전처리 및 토크나이징 파이프라인을 구축했습니다.",
+          "VADER sentiment scoring을 적용해 각 리뷰에 정규화된 감성 점수를 부여했습니다.",
+          "긍정 및 부정 리뷰 언어를 비교해 운영 이슈와 제품 가치 요인을 분리했습니다."
+        ],
+        visual: {
+          title: "감성 및 키워드 분석",
+          src: "/images/projects/customer-review-analysis/word-analysis.webp",
+          alt: "단어 분석과 감성 드라이버",
+          caption:
+            "운영 관련 불만과 제품 가치 신호를 구분하기 위해 사용한 키워드 및 감성 분석 결과입니다."
+        },
+        resultsLabel: "인사이트",
+        results: [
+          {
+            label: "부정 리뷰",
+            value: "배송 / 환불 / 서비스",
+            note: "부정 리뷰는 배송 지연, 환불, 고객 서비스 문제와 지속적으로 연결되었습니다."
+          },
+          {
+            label: "긍정 리뷰",
+            value: "가격 / 품질 / 사용 편의성",
+            note: "긍정 반응은 가격 경쟁력, 제품 품질, 사용 편의성을 중심으로 나타났습니다."
+          },
+          {
+            label: "핵심 해석",
+            value: "운영 경험의 격차",
+            note: "제품 만족도와 배송·고객 서비스 중심의 운영 경험 사이에 뚜렷한 간극이 존재함을 확인했습니다."
+          }
+        ]
+      },
+      {
+        title: "인사이트 2 / 고객 세분화",
+        objectiveLabel: "분석 초점",
+        objective:
+          "행동과 만족도 기준으로 고객을 군집화해 리텐션과 성장에 중요한 세그먼트를 식별합니다.",
+        constraintsLabel: "분석 대상",
+        constraints: [
+          "리뷰 활동의 최근성",
+          "참여도 또는 리뷰 빈도",
+          "감성과 평점에서 파생된 만족도 신호"
+        ],
+        approachLabel: "방법",
+        approach: [
+          "Recency, Frequency, Satisfaction 변수에 대해 K-means clustering을 수행했습니다.",
+          "세그먼트별 행동 패턴을 리텐션 및 이탈 위험 관점에서 해석했습니다.",
+          "군집 결과를 마케팅 및 CX 우선순위로 번역했습니다."
+        ],
+        visual: {
+          title: "고객 세분화",
+          src: "/images/projects/customer-review-analysis/customer-segmentation.avif",
+          alt: "행동과 만족도 기반 고객 세분화",
+          caption:
+            "리텐션, 옹호, 이탈 방지 우선순위를 구분하기 위해 활용한 K-means 세그먼트 결과입니다."
+        },
+        resultsLabel: "인사이트",
+        results: [
+          {
+            label: "최우선 세그먼트",
+            value: "At-risk Frequent Buyers",
+            note: "활동성은 높지만 만족도가 낮아 이탈 가능성이 큰 고가치 세그먼트로 나타났습니다."
+          },
+          {
+            label: "리텐션 강점",
+            value: "Loyal Advocates / New Happy Users",
+            note: "높은 만족도와 참여도를 보여 리텐션 및 옹호 확장 가능성이 큰 세그먼트였습니다."
+          },
+          {
+            label: "윈백 필요",
+            value: "Inactive Detractors",
+            note: "이탈했거나 불만족한 사용자군으로, 타겟형 윈백 전략이 필요한 그룹이었습니다."
+          }
+        ]
+      },
+      {
+        title: "인사이트 3 / 고객 서비스 성과",
+        objectiveLabel: "분석 초점",
+        objective:
+          "지역별 고객 서비스 품질 차이를 평가하고, 어떤 시장에서 운영 개선을 우선해야 하는지 식별합니다.",
+        constraintsLabel: "분석 대상",
+        constraints: [
+          "지역별 감성 점수 분포",
+          "서비스 경험과 연결된 평점 분포",
+          "미국과 캐나다 같은 고볼륨 시장"
+        ],
+        approachLabel: "방법",
+        approach: [
+          "Tableau에서 서비스 관련 감성과 평점 패턴을 시각화했습니다.",
+          "지역별 분포를 비교해 서비스 pain point가 집중된 시장을 식별했습니다.",
+          "리뷰 볼륨과 부정 비중을 바탕으로 운영 우선순위를 정리했습니다."
+        ],
+        visual: {
+          title: "고객 서비스 성과",
+          src: "/images/projects/customer-review-analysis/customer-service-rating.avif",
+          alt: "고객 서비스 성과 분석",
+          caption:
+            "감성과 평점 분포를 통해 반복적인 고객 서비스 pain point를 드러내는 성과 분석 시각화입니다."
+        },
+        resultsLabel: "인사이트",
+        results: [
+          {
+            label: "부정 비중",
+            value: "47.1%",
+            note: "고객 서비스는 핵심 pain point로 나타났고, 전체 리뷰의 47.1%가 부정적으로 분류되었습니다."
+          },
+          {
+            label: "지역 집중도",
+            value: "미국 / 캐나다",
+            note: "특히 미국과 캐나다 같은 고볼륨 시장에서 부정 서비스 시그널이 집중적으로 나타났습니다."
+          },
+          {
+            label: "비즈니스 시사점",
+            value: "운영 개선 우선순위",
+            note: "확장보다 먼저 서비스 이슈가 큰 핵심 시장의 운영 품질을 개선해야 한다는 근거를 제공했습니다."
+          }
+        ]
+      }
     ],
     results: [
       { value: "131K+", label: "분석한 리뷰 수" },
-      { value: "NLP", label: "텍스트 감성 분석 워크플로우" },
-      { value: "Tableau", label: "인사이트 전달 레이어" }
+      { value: "181개국", label: "글로벌 리뷰 커버리지" },
+      { value: "4개 세그먼트", label: "마케팅 추천" }
     ],
     learned:
-      "이 프로젝트는 raw text data, ML-style analysis, stakeholder-ready recommendation을 하나의 일관된 스토리로 연결하는 역량을 강화해주었습니다.",
+      "이 프로젝트는 비정형 고객 피드백을 구조화된 CX 및 마케팅 인사이트로 바꾸는 역량을 더 강화해주었습니다. 감성, 행동, 지역 패턴을 분리해서 보는 것에 그치지 않고, 이를 비즈니스 우선순위로 번역할 때 데이터 분석의 가치가 훨씬 커진다는 점을 분명히 배웠습니다.",
     links: [{ label: "발표자료", href: "https://canva.link/079p19yw6do2jlm" }]
+  },
+  "alphatalk-investment-ai-agent": {
+    title: "AlphaTalk 투자 AI 에이전트",
+    shortTitle: "AlphaTalk",
+    kicker: "AI 에이전트 / 데이터 엔지니어링",
+    date: "2025",
+    summary:
+      "정량, 재무, 뉴스 시그널을 하나의 buy/sell 추천으로 통합해 KakaoTalk으로 전달하는 LLM 기반 투자 어시스턴트를 구축했습니다.",
+    description:
+      "이 프로젝트는 Mirae Asset Securities를 위한 투자 분석 서비스의 데이터 파이프라인과 orchestration layer에 초점을 맞췄으며, 구조화/비구조화 시장 데이터를 하나의 actionable output으로 정리하는 데 목적이 있었습니다.",
+    problem:
+      "개인 투자자는 가격 데이터, 공시, 시장 텍스트가 분절되어 있어 흩어진 정보를 하나의 decision-ready view로 바꾸기 어렵습니다. 핵심 과제는 이런 noisy input을 실제로 행동 가능한 간결한 추천으로 통합하는 서비스 구조를 만드는 것이었습니다.",
+    ownership: [
+      "시장 데이터, 공시, 텍스트 소스를 연결하는 end-to-end 데이터 파이프라인 설계",
+      "ingestion, cleaning, tokenization, feature generation을 위한 데이터 엔지니어링",
+      "전체 서비스 흐름과 recommendation logic에 대한 PM 총괄",
+      "multi-agent signal을 사용자-facing decision output으로 통합"
+    ],
+    solution: [
+      "yfinance의 OHLCV 데이터, DART OpenAPI의 공시 데이터, 뉴스/커뮤니티/Reddit의 비정형 텍스트를 수집하는 end-to-end 파이프라인을 구축했습니다.",
+      "정형 시장 지표와 텍스트 시그널이 같은 분석 레이어로 들어갈 수 있도록 cleaning, tokenization, feature generation 워크플로우를 설계했습니다.",
+      "시장 서사를 이해하기 위해 FinBERT와 HyperCLOVA X, KoBERT 같은 Korean LLM을 적용했습니다.",
+      "정량, 재무, 뉴스 에이전트의 출력을 가중치 기반으로 통합해 최종 추천을 만들고, 그 결과를 KakaoTalk으로 전달했습니다."
+    ],
+    results: [
+      { value: "End-to-end", label: "투자 데이터 파이프라인" },
+      { value: "Weighted", label: "다중 시그널 의사결정 로직" },
+      { value: "LLM", label: "텍스트 이해 레이어" }
+    ],
+    learned:
+      "이 프로젝트는 최종 추천보다 먼저 신뢰할 수 있는 파이프라인을 만드는 일이 핵심이라는 점에서 데이터 엔지니어링에 대한 관심을 더 강화해주었습니다. 동시에 decision system 제품에서는 PM ownership과 backend data design이 함께 움직여야 한다는 점도 분명히 배웠습니다."
+  },
+  "automatic-portfolio-risk-management": {
+    title: "자동 포트폴리오 리스크 관리 시스템",
+    shortTitle: "포트폴리오 리스크 관리",
+    kicker: "데이터 엔지니어링 / 파이낸스 자동화",
+    date: "2025",
+    summary:
+      "매일 inverse-volatility 목표 비중을 계산하고, 매매 조정안을 생성하며, 모든 의사결정을 기록하는 timezone-aware 자동 암호화폐 리밸런싱 시스템을 구축했습니다.",
+    description:
+      "이 개인 프로젝트는 리스크 기반 포트폴리오 관리 워크플로우의 데이터 파이프라인과 자동화 레이어에 초점을 맞췄으며, 시장 데이터 수집, 변동성 모델링, 리밸런싱 로직, 배포 가능한 스케줄링까지 연결하는 구조를 설계했습니다.",
+    problem:
+      "암호화폐 포트폴리오는 포지션 크기, 리밸런싱 타이밍, 매매 조정이 수작업으로 이뤄질 경우 일관성 있게 관리하기 어렵습니다. 핵심 과제는 리스크 관리 규칙을 즉흥적인 판단이 아닌 반복 가능하고 감사 가능한 워크플로우로 바꾸는 것이었습니다.",
+    ownership: [
+      "OHLCV 수집부터 trade adjustment output까지 이어지는 end-to-end 리밸런싱 파이프라인 설계",
+      "rolling volatility 계산, validation, logging을 위한 데이터 엔지니어링",
+      "전체 시스템 흐름과 production-oriented automation 설계에 대한 PM 총괄",
+      "재현 가능하고 auditable한 포트폴리오 관리를 위한 리스크 기반 allocation logic 설계"
+    ],
+    solution: [
+      "20일 변동성이 낮을수록 더 높은 목표 비중을 부여하는 inverse-volatility weighting 로직과 Upbit API 기반 Python 리밸런싱 봇을 구축했습니다.",
+      "OHLCV 데이터 수집, rolling volatility 계산, 목표 비중 생성, 매수/매도 조정안 계산까지 전체 워크플로우를 구현했습니다.",
+      "포트폴리오 상태와 각 리밸런싱 의사결정을 timestamp와 함께 저장하는 auditable logging layer, validation, visualization을 추가했습니다.",
+      "timezone-aware execution, AWS scheduling, environment variable 기반 secrets management를 포함해 production-friendly 자동화 구조로 설계했습니다."
+    ],
+    results: [
+      { value: "자동화", label: "일간 리밸런싱 워크플로우" },
+      { value: "감사 가능", label: "상태 및 로그 저장" },
+      { value: "리스크 기반", label: "자산 배분 프레임워크" }
+    ],
+    learned:
+      "이 프로젝트는 좋은 finance automation이 결국 신뢰할 수 있는 데이터 엔지니어링 위에서만 성립한다는 점을 다시 확인시켜 주었습니다. 유용한 포트폴리오 관리 시스템은 단순한 allocation formula를 넘어서, 재현 가능하고 관측 가능하며 장기적으로 안전하게 운영할 수 있는 워크플로우여야 한다는 점을 배웠습니다."
+  },
+  "optimal-order-placement": {
+    title: "최적 주문 배치",
+    shortTitle: "최적 주문 배치",
+    kicker: "집행 모델링 / 시장 미시구조",
+    date: "2025",
+    summary:
+      "과거 Level-1 limit order book 데이터를 바탕으로 분산 거래소 환경에서 parent order를 최적으로 분할 집행하는 Cont and Kukanov (2013) 정적 주문 배분 모델을 구현하고 확장했습니다.",
+    description:
+      "이 개인 프로젝트는 분산 거래소 환경의 execution modeling에 초점을 맞췄으며, market-microstructure logic, back-end 데이터 처리, finance 관점의 비용 최소화를 하나의 재현 가능한 backtest workflow로 연결했습니다.",
+    problem:
+      "분산된 거래소에서 큰 parent order를 집행하려면 execution certainty, queue position, fee, rebate, price improvement 사이의 복잡한 tradeoff를 다뤄야 합니다. 핵심 과제는 이런 시장 미시구조 문제를 단순 benchmark execution이 아닌 backtest 가능한 배분 프레임워크로 바꾸는 것이었습니다.",
+    ownership: [
+      "Level-1 전처리부터 venue snapshot 구성까지 이어지는 end-to-end backtest pipeline 설계",
+      "market order, limit order, fee, rebate, queue uncertainty를 반영한 execution-cost model 구현",
+      "overfill, underfill, queue-risk penalty 파라미터 튜닝",
+      "Best Ask, TWAP, VWAP benchmark와의 비교 평가"
+    ],
+    solution: [
+      "Cont and Kukanov (2013) 정적 주문 배분 모델을 구현해 여러 venue와 order type에 parent order를 배분하는 구조를 만들었습니다.",
+      "lambda_over, lambda_under, theta_queue 파라미터를 사용해 overfill, underfill, queue-related uncertainty를 패널티로 반영하는 expected execution cost objective function을 구축했습니다.",
+      "raw Level-1 preprocessing, venue snapshot construction, brute-force grid-search optimization, baseline evaluation까지 포함하는 end-to-end workflow를 구현했습니다.",
+      "backtest를 실행하고 Best Ask, TWAP, VWAP 대비 total cost, average execution price, basis-point savings를 비교 리포팅했습니다."
+    ],
+    results: [
+      { value: "정적 모델", label: "Cont and Kukanov 집행 프레임워크" },
+      { value: "Grid search", label: "배분 최적화 워크플로우" },
+      { value: "Backtested", label: "benchmark 비교 파이프라인" }
+    ],
+    learned:
+      "이 프로젝트는 execution quality가 sound modeling뿐 아니라 disciplined back-end workflow에도 크게 의존한다는 점을 보여주며, finance-oriented data system에 대한 관심을 더 강화해주었습니다. 시장 미시구조 이론도 결국 튜닝, 스트레스 테스트, benchmark 비교가 가능한 파이프라인으로 번역될 때 더 큰 가치가 있다는 점을 배웠습니다."
+  },
+  "market-news-sentiment-sp500-direction": {
+    title: "시장 뉴스 감성과 S&P 500 수익률 방향 분석",
+    shortTitle: "시장 뉴스 감성 분석",
+    kicker: "수업 프로젝트 / 데이터 사이언스 프로젝트",
+    date: "2026년 봄학기",
+    showDetailVisual: false,
+    cardDetails: [
+      { label: "과목", value: "Foundations of Data Science, Spring 2026" },
+      { label: "기관", value: "NYU Tandon School of Engineering" },
+      { label: "유형", value: "Course Project" },
+      { label: "역할", value: "Individual / Course Project" }
+    ],
+    summary:
+      "API 데이터 수집, 시계열 정렬, Bayesian logistic regression을 통해 거시경제 뉴스 감성이 다음 날 S&P 500 수익률 방향과 연관되는지 분석한 수업 프로젝트입니다.",
+    description:
+      "이 프로젝트는 NYU Tandon의 2026년 봄학기 Foundations of Data Science 수업 프로젝트로, 일별 거시경제 뉴스 감성이 다음 날 S&P 500 방향을 설명하는 데 도움이 되는지를 탐색했습니다. 실무 시스템처럼 과장하지 않고, API 기반 데이터 수집, 시계열 정렬, leakage-aware feature engineering, uncertainty-aware modeling 역량을 보여주는 방향으로 구성했습니다.",
+    problem:
+      "일별 거시경제 뉴스 감성이 S&P 500의 다음 날 방향을 설명하는 데 도움이 될 수 있을까?",
+    problemHighlights: [
+      "이 프로젝트는 daily macro news sentiment가 다음 날 S&P 500 방향과 연관되는지를 검증하는 데 초점을 맞췄으며, production trading signal을 주장하지 않았습니다.",
+      "핵심 데이터 과제는 article-level API 출력과 시장 시계열 데이터를 하나의 clean analytical dataset으로 정리하는 것이었습니다.",
+      "핵심 모델링 과제는 future information leakage 없이 관계를 해석하고, 불확실성을 과장 없이 전달하는 것이었습니다."
+    ],
+    ownership: [
+      "외부 API에서 article-level macro news sentiment 데이터를 수집하고 S&P 500 수익률 데이터와 결합",
+      "시계열 데이터셋을 정제, 정규화, 병합해 model-ready analytical table 생성",
+      "future information leakage를 피하도록 next-day alignment 기반의 treatment, control, outcome 변수 설계",
+      "Google Colab 기반 재현 가능한 Bayesian logistic regression workflow 구현"
+    ],
+    solution: [
+      "article-level 뉴스 감성 데이터를 수집하고 이를 일별 macro sentiment score로 집계한 뒤 S&P 500 수익률 데이터와 병합했습니다.",
+      "오늘의 감성이 내일의 시장 방향과 정렬되도록 return 변수를 shift해 future information leakage를 피했습니다.",
+      "긍정적인 macro news sentiment가 다음 날 S&P 500 상승 확률을 높이는지 추정하기 위해 PyMC 기반 Bayesian logistic regression 모델을 구축했습니다.",
+      "Google Colab 기반 재현 가능한 워크플로우에서 데이터 준비, 모델 적합, uncertainty-aware insight 전달까지 수행했습니다."
+    ],
+    detailVisual: {
+      title: "프로젝트 제출본 미리보기",
+      src: "/images/projects/Data%20Science/FDS_submission.pdf",
+      alt: "Foundations of Data Science 프로젝트 제출 PDF 미리보기",
+      caption:
+        "프로젝트의 분석 프레이밍, 데이터 워크플로우, uncertainty-aware modeling 흐름을 요약한 A4 형식 제출본 미리보기입니다.",
+      kind: "pdf"
+    },
+    caseStudyOverviewTitle: "수업 프로젝트 개요",
+    caseStudyProblemTitle: "분석 질문과 데이터 프레이밍",
+    caseStudies: [
+      {
+        title: "데이터 소스와 분석용 데이터셋",
+        objectiveLabel: "개요",
+        objective:
+          "거시경제 뉴스 감성과 다음 날 S&P 500 방향을 연결하는 clean daily analytical dataset을 구축합니다.",
+        constraintsLabel: "데이터 소스",
+        constraints: [
+          "Alpha Vantage News Sentiment API",
+          "S&P 500 historical price data",
+          "article-level sentiment score",
+          "daily market return series"
+        ],
+        approachLabel: "워크플로우",
+        approach: [
+          "article-level 뉴스 감성 데이터를 수집하고, 분석 질문과 맞는 macroeconomic topic 중심으로 필터링했습니다.",
+          "article-level sentiment를 daily macro sentiment score로 집계해 시장 데이터와 맞닿는 단위로 변환했습니다.",
+          "날짜를 정규화한 뒤 sentiment table과 S&P 500 return series를 병합해 model-ready time-series dataset을 만들었습니다."
+        ],
+        resultsLabel: "DA/DE 시그널",
+        results: [
+          {
+            label: "구축한 파이프라인",
+            value: "API -> 분석용 데이터셋",
+            note: "외부 API 원천 데이터에서 시작해 모델링 가능한 일별 analytical table까지 이어지는 워크플로우를 직접 구성했습니다."
+          },
+          {
+            label: "핵심 관련성",
+            value: "시계열 데이터 정렬",
+            note: "이 프로젝트에서 가장 recruiter-friendly한 DA/DE 포인트는 모델보다 먼저 필요한 데이터 정렬과 정제 작업이었습니다."
+          },
+          {
+            label: "비즈니스 맥락",
+            value: "대체 금융 데이터",
+            note: "뉴스 감성이라는 비가격 데이터를 금융 분석용 데이터셋으로 구조화하는 경험을 보여줍니다."
+          }
+        ]
+      },
+      {
+        title: "피처 엔지니어링과 모델 설계",
+        objectiveLabel: "분석 질문",
+        objective:
+          "긍정적인 macro news sentiment가 다음 날 S&P 500 상승 확률을 높이는지 평가합니다.",
+        constraintsLabel: "피처 설계",
+        constraints: [
+          "Treatment: daily macro news sentiment",
+          "Control: same-day S&P 500 return",
+          "Outcome: next-day S&P 500 return direction",
+          "시계열 설정에서 future information leakage 금지"
+        ],
+        approachLabel: "방법론",
+        approach: [
+          "오늘의 감성이 내일의 수익률 방향과 정렬되도록 return 변수를 shift했습니다.",
+          "Pandas와 NumPy로 feature를 준비하고, PyMC 기반 Bayesian logistic regression을 적용했습니다.",
+          "결과를 deterministic forecast처럼 해석하지 않고 posterior predictive checks와 probability-based interpretation으로 정리했습니다."
+        ],
+        resultsLabel: "모델링 포인트",
+        results: [
+          {
+            label: "모델 선택",
+            value: "Bayesian logistic regression",
+            note: "이 모델은 단순 분류보다 uncertainty 하에서 확률을 추정하는 방식으로 질문을 다루는 데 적합했습니다."
+          },
+          {
+            label: "핵심 통제",
+            value: "Leakage-aware alignment",
+            note: "return shift는 미래 정보를 실수로 사용하는 것을 막기 위한 핵심 데이터 설계였습니다."
+          },
+          {
+            label: "재현성",
+            value: "Notebook workflow",
+            note: "Google Colab 기반으로 데이터 준비와 모델링 과정을 투명하게 재현할 수 있도록 구성했습니다."
+          }
+        ]
+      },
+      {
+        title: "결과와 리크루터 관점의 요약",
+        objectiveLabel: "해석",
+        objective:
+          "이 프로젝트를 production system이 아닌 course project로 정직하게 보여주면서도, recruiter가 볼 만한 데이터 역량을 분명히 드러냅니다.",
+        constraintsLabel: "지키고자 한 기준",
+        constraints: [
+          "프로덕션 트레이딩 시스템처럼 포장하지 않음",
+          "수업 프로젝트 결과를 과도한 predictive power로 해석하지 않음",
+          "workflow quality, modeling discipline, interpretation을 중심으로 정리"
+        ],
+        approachLabel: "핵심 takeaway",
+        approach: [
+          "positive macro news sentiment가 다음 날 S&P 500 상승 확률과 연관되는지를 테스트했습니다.",
+          "대체 금융 데이터를 수집, 변환, 정렬, 분석하는 end-to-end analytical workflow를 보여주는 데 초점을 맞췄습니다.",
+          "완성된 alpha engine이 아니라, DA/DE relevance가 높은 course project case study로 결과를 정리했습니다."
+        ],
+        resultsLabel: "Recruiter 시그널",
+        results: [
+          {
+            label: "검증한 질문",
+            value: "거시 뉴스 감성 vs 다음 날 방향",
+            note: "금융 관련 질문을 통계적으로 다룰 수 있는 구조화된 분석 워크플로우를 보여줍니다."
+          },
+          {
+            label: "결과 해석 방식",
+            value: "Posterior probability",
+            note: "핵심은 강한 예측 주장보다 uncertainty-aware한 해석 방식에 있었습니다."
+          },
+          {
+            label: "왜 중요한가",
+            value: "Raw API -> model-ready dataset",
+            note: "이 수업 프로젝트는 raw API 및 시장 데이터를 clean analytical dataset으로 정리한 뒤, uncertainty 하에서 금융 관련 질문을 통계 모델링으로 평가할 수 있는 역량을 보여줍니다."
+          }
+        ]
+      }
+    ],
+    detailSections: [
+      {
+        title: "데이터 소스",
+        bullets: [
+          "Alpha Vantage News Sentiment API",
+          "S&P 500 과거 가격 데이터",
+          "article-level sentiment score",
+          "일별 수익률 데이터"
+        ]
+      },
+      {
+        title: "데이터 워크플로우",
+        workflowSteps: [
+          "News API",
+          "Article-level sentiment data",
+          "Macro-topic filtering",
+          "Daily sentiment aggregation",
+          "S&P 500 return calculation",
+          "Time-series merge",
+          "Next-day return alignment",
+          "Bayesian logistic regression",
+          "Posterior probability interpretation"
+        ]
+      },
+      {
+        title: "피처 엔지니어링",
+        body:
+          "이 프로젝트는 일별 macro news sentiment를 treatment 변수로, same-day S&P 500 return을 control로, next-day S&P 500 return direction을 outcome으로 정의했습니다. 또한 오늘의 뉴스 감성이 내일의 시장 방향과 정렬되도록 return 변수를 shift하여 future information leakage를 방지했습니다.",
+        bullets: [
+          "Treatment: daily macro news sentiment",
+          "Control: same-day S&P 500 return",
+          "Outcome: next-day S&P 500 return direction"
+        ]
+      },
+      {
+        title: "방법론",
+        bullets: [
+          "Python",
+          "Pandas",
+          "NumPy",
+          "PyMC",
+          "ArviZ",
+          "Bayesian logistic regression",
+          "Posterior predictive checks",
+          "Time-series data alignment",
+          "Google Colab workflow"
+        ]
+      },
+      {
+        title: "DA/DE 관련성",
+        bullets: [
+          "API 기반 데이터 수집",
+          "데이터 정제",
+          "날짜 정규화",
+          "시계열 조인",
+          "분석용 데이터셋 생성",
+          "feature engineering",
+          "재현 가능한 노트북 워크플로우",
+          "model-ready data preparation"
+        ]
+      }
+    ],
+    results: [
+      {
+        value: "질문 검증",
+        label: "거시 뉴스 감성과 다음 날 S&P 500 방향의 관계 탐색"
+      },
+      {
+        value: "불확실성 반영",
+        label: "예측 과장 없이 posterior probability로 해석"
+      },
+      {
+        value: "엔드투엔드 워크플로우",
+        label: "API 수집부터 model-ready 시계열 데이터셋 구성까지"
+      }
+    ],
+    learned:
+      "이 수업 프로젝트는 raw API 및 시장 데이터를 clean analytical dataset으로 정리한 뒤, uncertainty 하에서 금융 관련 질문을 통계 모델링으로 평가할 수 있는 역량을 보여줍니다.",
+    links: [{ label: "프로젝트 PDF", href: "/images/projects/Data%20Science/FDS_submission.pdf" }]
   },
   "linear-programming-optimization": {
     title: "S&OP 및 자원 배분을 위한 선형계획법",
@@ -347,6 +841,13 @@ const projectKo: Record<string, ProjectTranslation> = {
           "총 exposure quality unit를 최대화하는 Python PuLP 모델을 구축했습니다.",
           "예산, TV mix, customer reach, availability 제약 하에서 모델을 해결했습니다."
         ],
+        visual: {
+          title: "문제 2 스냅샷",
+          src: "/images/projects/linear-programming/pb2.avif",
+          alt: "광고 매체 최적화 모델과 결과",
+          caption:
+            "문제 2의 광고 배분 최적화 모델을 보여주는 스냅샷으로, media alternative, PuLP 로직, 최종 max-exposure 결과를 함께 담고 있습니다."
+        },
         results: [
           {
             label: "최적 매체 믹스",
@@ -426,6 +927,9 @@ export const chromeCopy = {
     contactMe: "Contact Me",
     portraitNote: "NYU Tandon / Data, Product, and Finance",
     viewingAsRecruiter: "Viewing as recruiter",
+    filterHeading: "Filter projects by role",
+    filterHelper: "Start with the recruiter lens that best matches the role you are hiring for.",
+    filterCurrent: "Current view",
     education: "Education",
     certifications: "Certifications",
     skills: "Skills",
@@ -465,6 +969,9 @@ export const chromeCopy = {
     contactMe: "문의하기",
     portraitNote: "NYU Tandon / 데이터, 프로덕트, 파이낸스",
     viewingAsRecruiter: "리크루터 관점으로 보기",
+    filterHeading: "포지션별 프로젝트 보기",
+    filterHelper: "채용 중인 역할에 가장 가까운 관점으로 먼저 프로젝트를 살펴보세요.",
+    filterCurrent: "현재 보기",
     education: "학력",
     certifications: "자격증",
     skills: "기술",
@@ -506,6 +1013,9 @@ export const chromeCopy = {
     contactMe: string;
     portraitNote: string;
     viewingAsRecruiter: string;
+    filterHeading: string;
+    filterHelper: string;
+    filterCurrent: string;
     education: string;
     certifications: string;
     skills: string;
