@@ -1,6 +1,5 @@
-import { HomePage } from "@/components/home-page";
+import { EntryPage } from "@/components/entry-page";
 
 export default function Page() {
-  return <HomePage />;
+  return <EntryPage />;
 }
-

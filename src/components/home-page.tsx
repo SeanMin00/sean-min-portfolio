@@ -1,16 +1,33 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 import { useLanguage } from "@/components/language-provider";
-import { RoleFilter } from "@/components/role-filter";
+import { RoleLensFilter, RoleProjectShowcase } from "@/components/role-filter";
 import { chromeCopy, getLocalizedPortfolio, getLocalizedProjects } from "@/lib/i18n";
+import type { RoleKey } from "@/types/portfolio";
 
-export function HomePage() {
+type HomePageProps = {
+  initialRole?: RoleKey;
+};
+
+export function HomePage({ initialRole = "all" }: HomePageProps) {
   const { locale } = useLanguage();
   const portfolio = getLocalizedPortfolio(locale);
   const projects = getLocalizedProjects(locale);
   const copy = chromeCopy[locale];
+  const router = useRouter();
+  const [activeRole, setActiveRole] = useState<RoleKey>(initialRole);
+  const activeLens = portfolio.roleLenses[activeRole];
+  const introParagraphs = activeLens.introParagraphs ?? portfolio.introCopy;
+  const summaryCards = activeLens.skillCards ?? portfolio.summaryCards;
+
+  const handleRoleChange = (role: RoleKey) => {
+    setActiveRole(role);
+    router.replace(`/portfolio?view=${role}`, { scroll: false });
+  };
 
   return (
     <>
@@ -23,13 +40,23 @@ export function HomePage() {
             </div>
 
             <div>
-              <p className="hero-kicker">{portfolio.title}</p>
+              <p className="hero-kicker">{activeLens.title}</p>
               <h1>{portfolio.name}</h1>
-              <div className="subtitle">{portfolio.subtitle}</div>
-              <div className="intro-lead">{portfolio.introLead}</div>
+
+              <RoleLensFilter
+                roleOptions={portfolio.roleOptions}
+                roleLenses={portfolio.roleLenses}
+                activeRole={activeRole}
+                setActiveRole={handleRoleChange}
+              />
+
+              <div className="subtitle">{activeLens.intro}</div>
+              <div className="intro-lead">
+                {activeLens.whyFit ?? portfolio.introLead}
+              </div>
 
               <div className="intro-copy">
-                {portfolio.introCopy.map((paragraph) => (
+                {introParagraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
@@ -55,13 +82,13 @@ export function HomePage() {
               </div>
 
               <div className="summary-cards">
-                {portfolio.summaryCards.map((card) => (
+                {summaryCards.map((card) => (
                   <article key={card.title} className="summary-card">
                     <h3>{card.title}</h3>
                     <p>{card.description}</p>
-                    <div className="chip-row">
+                    <div className="chip-row chip-list">
                       {card.chips.map((chip) => (
-                        <span key={chip} className="chip">
+                        <span key={chip} className="chip chip-plain">
                           {chip}
                         </span>
                       ))}
@@ -109,7 +136,13 @@ export function HomePage() {
           </div>
         </section>
 
-        <RoleFilter projects={projects} roleOptions={portfolio.roleOptions} />
+        <RoleProjectShowcase
+          projects={projects}
+          roleOptions={portfolio.roleOptions}
+          roleLenses={portfolio.roleLenses}
+          activeRole={activeRole}
+          setActiveRole={handleRoleChange}
+        />
 
         <section id="skills" className="skills-section section-anchor">
           <div className="container">

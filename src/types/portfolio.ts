@@ -23,6 +23,12 @@ export type SummaryCard = {
   chips: string[];
 };
 
+export type RoleSkillCard = {
+  title: string;
+  description: string;
+  chips: string[];
+};
+
 export type TimelineItem = {
   date: string;
   title: string;
@@ -33,6 +39,17 @@ export type TimelineItem = {
 export type SkillGroup = {
   title: string;
   description: string;
+};
+
+export type RoleLens = {
+  title: string;
+  intro: string;
+  whyFit?: string;
+  introParagraphs?: string[];
+  badges: string[];
+  skillCards?: RoleSkillCard[];
+  projectOrder: string[];
+  entryDescription?: string;
 };
 
 export type ContactBlock = {
@@ -108,6 +125,7 @@ export type Project = {
   featured: boolean;
   featuredRoles?: RecruiterRole[];
   recruiterNote?: string;
+  roleRelevance?: Partial<Record<RecruiterRole, string>>;
   roles: RecruiterRole[];
   stack: string[];
   ownership: string[];
@@ -116,6 +134,8 @@ export type Project = {
   problemHighlights?: string[];
   caseStudyOverviewTitle?: string;
   caseStudyProblemTitle?: string;
+  caseStudyVisualMode?: "sticky" | "panel";
+  panelVisualHiddenSteps?: number[];
   solution: string[];
   detailVisual?: ProjectDetailVisual;
   detailVisuals?: ProjectDetailVisual[];
@@ -142,6 +162,7 @@ export type PortfolioData = {
     key: RoleKey;
     label: string;
   }[];
+  roleLenses: Record<RoleKey, RoleLens>;
   skillGroups: SkillGroup[];
   contact: ContactBlock;
 };

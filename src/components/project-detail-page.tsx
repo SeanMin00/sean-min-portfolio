@@ -12,6 +12,10 @@ type ProjectDetailPageProps = {
   project: Project;
 };
 
+function getPdfPreviewSrc(src: string) {
+  return `${src}#toolbar=0&navpanes=0&scrollbar=1&view=FitH&page=1`;
+}
+
 function renderDetailVisual(visual: NonNullable<Project["detailVisual"]>, extraClassName = "") {
   if (visual.kind === "pdf") {
     const pdfSrc = `${visual.src}#toolbar=0&navpanes=0&scrollbar=0&view=FitH&page=1`;
@@ -92,12 +96,15 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
   const localizedProject = getLocalizedProject(project, locale);
   const shouldShowDetailVisual = localizedProject.showDetailVisual ?? true;
   const hasCaseStudies = Boolean(localizedProject.caseStudies?.length);
+  const panelVisualMode = localizedProject.caseStudyVisualMode === "panel";
+  const hiddenPanelSteps = localizedProject.panelVisualHiddenSteps ?? [];
+  const isPanelVisualHidden = (step: number) => hiddenPanelSteps.includes(step);
 
   return (
     <main className={`detail-page-shell${hasCaseStudies ? " snap-case-study" : ""}`}>
       <section className="detail-page">
         <div className="container">
-          <Link href="/#projects" className="back-link">
+          <Link href="/portfolio#projects" className="back-link">
             {copy.backToProjects}
           </Link>
 
@@ -171,12 +178,13 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
                     </div>
                   </a>
                 ) : localizedProject.visualStyle === "financial-deck" ? (
-                  <div className="financial-preview-shell" aria-hidden="true">
-                    <div className="financial-preview-rail">
-                      <div className="financial-preview-card financial-preview-card-primary" />
-                      <div className="financial-preview-card financial-preview-card-secondary" />
-                      <div className="financial-preview-card financial-preview-card-tertiary" />
-                    </div>
+                  <div className="financial-preview-shell">
+                    <iframe
+                      src={getPdfPreviewSrc(localizedProject.visualSrc ?? "")}
+                      title={`${localizedProject.title} financial deck preview`}
+                      className="financial-preview-frame"
+                      loading="lazy"
+                    />
                   </div>
                 ) : null}
               </div>
@@ -236,117 +244,176 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
           </div>
 
           {hasCaseStudies ? (
-            <div className="case-study-layout">
-              {localizedProject.detailVisual ? (
+            <div className={`case-study-layout${panelVisualMode ? " panel-visual-layout" : ""}`}>
+              {localizedProject.detailVisual && !panelVisualMode ? (
                 <aside className="case-study-sidebar">
                   {renderDetailVisual(localizedProject.detailVisual, "sticky-figure")}
                 </aside>
               ) : null}
 
               <div className="case-study-flow">
-                <section className="case-study-panel snap-panel">
-                  <p className="case-study-index">01</p>
-                  <p className="case-study-label">{copy.projectContext}</p>
-                  <h2>{localizedProject.caseStudyOverviewTitle ?? copy.twoOptimizationProblems}</h2>
-                  <p className="case-study-copy">{localizedProject.description}</p>
-                </section>
-
-                <section className="case-study-panel snap-panel">
-                  <p className="case-study-index">02</p>
-                  <p className="case-study-label">{copy.keyContribution}</p>
-                  <h2>{copy.whatIBuilt}</h2>
-                  <p className="case-study-copy">{localizedProject.summary}</p>
-                  <ul>
-                    {localizedProject.ownership.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </section>
-
-                <section className="case-study-panel snap-panel">
-                  <p className="case-study-index">03</p>
-                  <p className="case-study-label">{copy.problems}</p>
-                  <h2>{localizedProject.caseStudyProblemTitle ?? copy.twoOptimizationProblems}</h2>
-                  <div className="problem-list">
-                    {localizedProject.problemHighlights?.map((item) => (
-                      <article key={item} className="problem-card">
-                        <p>{item}</p>
-                      </article>
-                    ))}
+                <section className={`case-study-panel snap-panel${panelVisualMode ? " with-panel-visual" : ""}`}>
+                  {panelVisualMode && localizedProject.detailVisual && !isPanelVisualHidden(1) ? (
+                    <div className="case-study-panel-visual">
+                      {renderDetailVisual(localizedProject.detailVisual, "panel-figure")}
+                    </div>
+                  ) : null}
+                  {panelVisualMode && isPanelVisualHidden(1) ? (
+                    <div className="case-study-panel-visual case-study-panel-visual-empty" aria-hidden="true" />
+                  ) : null}
+                  <div className="case-study-panel-copy">
+                    <p className="case-study-index">01</p>
+                    <p className="case-study-label">{copy.projectContext}</p>
+                    <h2>{localizedProject.caseStudyOverviewTitle ?? copy.twoOptimizationProblems}</h2>
+                    <p className="case-study-copy">{localizedProject.description}</p>
                   </div>
                 </section>
 
-                {localizedProject.caseStudies?.map((caseStudy, index) => (
-                  <section key={caseStudy.title} className="case-study-panel snap-panel">
-                    <p className="case-study-index">{String(index + 4).padStart(2, "0")}</p>
-                    <p className="case-study-label">{copy.breakdown}</p>
-                    <h2>{caseStudy.title}</h2>
+                <section className={`case-study-panel snap-panel${panelVisualMode ? " with-panel-visual" : ""}`}>
+                  {panelVisualMode && localizedProject.detailVisual && !isPanelVisualHidden(2) ? (
+                    <div className="case-study-panel-visual">
+                      {renderDetailVisual(localizedProject.detailVisual, "panel-figure")}
+                    </div>
+                  ) : null}
+                  {panelVisualMode && isPanelVisualHidden(2) ? (
+                    <div className="case-study-panel-visual case-study-panel-visual-empty" aria-hidden="true" />
+                  ) : null}
+                  <div className="case-study-panel-copy">
+                    <p className="case-study-index">02</p>
+                    <p className="case-study-label">{copy.keyContribution}</p>
+                    <h2>{copy.whatIBuilt}</h2>
+                    <p className="case-study-copy">{localizedProject.summary}</p>
+                    <ul>
+                      {localizedProject.ownership.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </section>
 
-                    <div className="narrative-stack">
-                      <article className="narrative-block">
-                        <h3>{caseStudy.objectiveLabel ?? copy.objective}</h3>
-                        <p>{caseStudy.objective}</p>
-                      </article>
-
-                      <article className="narrative-block">
-                        <h3>{caseStudy.constraintsLabel ?? copy.constraints}</h3>
-                        <ul>
-                          {caseStudy.constraints.map((constraint) => (
-                            <li key={constraint}>{constraint}</li>
-                          ))}
-                        </ul>
-                      </article>
-
-                      <article className="narrative-block">
-                        <h3>{caseStudy.approachLabel ?? copy.approach}</h3>
-                        <ul>
-                          {caseStudy.approach.map((step) => (
-                            <li key={step}>{step}</li>
-                          ))}
-                        </ul>
-                      </article>
-
-                      {caseStudy.visual ? (
-                        <article className="narrative-block">
-                          <h3>{caseStudy.visual.title}</h3>
-                          <figure className="detail-figure case-study-figure">
-                            <Image
-                              src={caseStudy.visual.src}
-                              alt={caseStudy.visual.alt}
-                              className="detail-figure-image"
-                              width={1600}
-                              height={1000}
-                            />
-                            {caseStudy.visual.caption ? (
-                              <figcaption>{caseStudy.visual.caption}</figcaption>
-                            ) : null}
-                          </figure>
+                <section className={`case-study-panel snap-panel${panelVisualMode ? " with-panel-visual" : ""}`}>
+                  {panelVisualMode && localizedProject.detailVisual && !isPanelVisualHidden(3) ? (
+                    <div className="case-study-panel-visual">
+                      {renderDetailVisual(localizedProject.detailVisual, "panel-figure")}
+                    </div>
+                  ) : null}
+                  {panelVisualMode && isPanelVisualHidden(3) ? (
+                    <div className="case-study-panel-visual case-study-panel-visual-empty" aria-hidden="true" />
+                  ) : null}
+                  <div className="case-study-panel-copy">
+                    <p className="case-study-index">03</p>
+                    <p className="case-study-label">{copy.problems}</p>
+                    <h2>{localizedProject.caseStudyProblemTitle ?? copy.twoOptimizationProblems}</h2>
+                    <div className="problem-list">
+                      {localizedProject.problemHighlights?.map((item) => (
+                        <article key={item} className="problem-card">
+                          <p>{item}</p>
                         </article>
-                      ) : null}
+                      ))}
+                    </div>
+                  </div>
+                </section>
 
-                      <article className="narrative-block">
-                        <h3>{caseStudy.resultsLabel ?? copy.result}</h3>
-                        <div className="result-rail">
-                          {caseStudy.results.map((result) => (
-                            <div key={`${caseStudy.title}-${result.label}`} className="result-item">
-                              <span>{result.label}</span>
-                              <strong>{result.value}</strong>
-                              {result.note ? <p>{result.note}</p> : null}
-                            </div>
-                          ))}
-                        </div>
-                      </article>
+                {localizedProject.caseStudies?.map((caseStudy, index) => {
+                  const stepNumber = index + 4;
+
+                  return (
+                  <section
+                    key={caseStudy.title}
+                    className={`case-study-panel snap-panel${panelVisualMode ? " with-panel-visual" : ""}`}
+                  >
+                    {panelVisualMode && caseStudy.visual && !isPanelVisualHidden(stepNumber) ? (
+                      <div className="case-study-panel-visual">
+                        {renderDetailVisual(caseStudy.visual, "panel-figure")}
+                      </div>
+                    ) : null}
+                    {panelVisualMode && isPanelVisualHidden(stepNumber) ? (
+                      <div className="case-study-panel-visual case-study-panel-visual-empty" aria-hidden="true" />
+                    ) : null}
+                    <div className="case-study-panel-copy">
+                      <p className="case-study-index">{String(stepNumber).padStart(2, "0")}</p>
+                      <p className="case-study-label">{copy.breakdown}</p>
+                      <h2>{caseStudy.title}</h2>
+
+                      <div className="narrative-stack">
+                        <article className="narrative-block">
+                          <h3>{caseStudy.objectiveLabel ?? copy.objective}</h3>
+                          <p>{caseStudy.objective}</p>
+                        </article>
+
+                        <article className="narrative-block">
+                          <h3>{caseStudy.constraintsLabel ?? copy.constraints}</h3>
+                          <ul>
+                            {caseStudy.constraints.map((constraint) => (
+                              <li key={constraint}>{constraint}</li>
+                            ))}
+                          </ul>
+                        </article>
+
+                        <article className="narrative-block">
+                          <h3>{caseStudy.approachLabel ?? copy.approach}</h3>
+                          <ul>
+                            {caseStudy.approach.map((step) => (
+                              <li key={step}>{step}</li>
+                            ))}
+                          </ul>
+                        </article>
+
+                        {!panelVisualMode && caseStudy.visual ? (
+                          <article className="narrative-block">
+                            <h3>{caseStudy.visual.title}</h3>
+                            <figure className="detail-figure case-study-figure">
+                              <Image
+                                src={caseStudy.visual.src}
+                                alt={caseStudy.visual.alt}
+                                className="detail-figure-image"
+                                width={1600}
+                                height={1000}
+                              />
+                              {caseStudy.visual.caption ? (
+                                <figcaption>{caseStudy.visual.caption}</figcaption>
+                              ) : null}
+                            </figure>
+                          </article>
+                        ) : null}
+
+                        <article className="narrative-block">
+                          <h3>{caseStudy.resultsLabel ?? copy.result}</h3>
+                          <div className="result-rail">
+                            {caseStudy.results.map((result) => (
+                              <div key={`${caseStudy.title}-${result.label}`} className="result-item">
+                                <span>{result.label}</span>
+                                <strong>{result.value}</strong>
+                                {result.note ? <p>{result.note}</p> : null}
+                              </div>
+                            ))}
+                          </div>
+                        </article>
+                      </div>
                     </div>
                   </section>
-                ))}
+                  );
+                })}
 
-                <section className="case-study-panel snap-panel">
-                  <p className="case-study-index">
-                    {String((localizedProject.caseStudies?.length ?? 0) + 4).padStart(2, "0")}
-                  </p>
-                  <p className="case-study-label">{copy.takeaway}</p>
-                  <h2>{copy.whatILearned}</h2>
-                  <p className="case-study-copy">{localizedProject.learned}</p>
+                <section className={`case-study-panel snap-panel${panelVisualMode ? " with-panel-visual" : ""}`}>
+                  {panelVisualMode &&
+                  localizedProject.detailVisual &&
+                  !isPanelVisualHidden((localizedProject.caseStudies?.length ?? 0) + 4) ? (
+                    <div className="case-study-panel-visual">
+                      {renderDetailVisual(localizedProject.detailVisual, "panel-figure")}
+                    </div>
+                  ) : null}
+                  {panelVisualMode && isPanelVisualHidden((localizedProject.caseStudies?.length ?? 0) + 4) ? (
+                    <div className="case-study-panel-visual case-study-panel-visual-empty" aria-hidden="true" />
+                  ) : null}
+                  <div className="case-study-panel-copy">
+                    <p className="case-study-index">
+                      {String((localizedProject.caseStudies?.length ?? 0) + 4).padStart(2, "0")}
+                    </p>
+                    <p className="case-study-label">{copy.takeaway}</p>
+                    <h2>{copy.whatILearned}</h2>
+                    <p className="case-study-copy">{localizedProject.learned}</p>
+                  </div>
                 </section>
               </div>
             </div>

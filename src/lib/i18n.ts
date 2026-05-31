@@ -5,21 +5,21 @@ import type { Locale } from "@/components/language-provider";
 type ProjectTranslation = Partial<Omit<Project, "slug">>;
 
 const portfolioKo: Partial<PortfolioData> = {
-  title: "데이터, 프로덕트, 파이낸스 포지션을 준비하는 신입 후보",
+  title: "데이터, 파이낸스, 프로덕트 전략 포지션을 준비하는 신입 후보",
   subtitle:
-    "저는 데이터 분석, 프로덕트 사고, 비즈니스 맥락을 연결해 복잡한 질문을 구조화된 의사결정으로 바꿉니다.",
+    "저는 분석, 파이낸스, 프로덕트 사고를 연결해 복잡한 비즈니스 질문을 구조화된 의사결정, 측정 가능한 워크플로우, 실행 가능한 인사이트로 바꿉니다.",
   introLead:
-    "제가 실제로 일하는 방식을 기준으로 리크루터가 빠르게 이해할 수 있는 케이스 스터디를 만듭니다. 문제를 정의하고, 데이터를 구조화하고, 의사결정을 명확히 한 뒤, 실행으로 연결합니다.",
+    "제 강점은 데이터, 파이낸스, 프로덕트 실행이 만나는 지점에 있습니다.",
   introCopy: [
     "저는 NYU Tandon에서 Business & Technology Management를 전공하고 있으며, Finance concentration과 Computer Science, Mathematics 부전공을 하고 있습니다. 제 경험은 분석, 프로덕트 전략, 운영 의사결정이 만나는 지점에 있습니다.",
     "현재 Data Analyst, Data Engineering, Financial Analyst / FP&A, 그리고 product-focused startup 포지션을 목표로 하고 있습니다. 이 포트폴리오는 리크루터가 채용 포지션에 맞는 프로젝트를 빠르게 필터링해 볼 수 있도록 의도적으로 구성했습니다.",
     "스타트업, 금융, 프로젝트 환경 전반에서 KPI 설계, SQL 및 Python 분석, forecasting, dashboarding, product scoping, content strategy, cross-functional execution을 경험했습니다."
   ],
   navigation: [
-    { label: "소개", href: "/#about" },
-    { label: "프로젝트", href: "/#projects" },
-    { label: "기술", href: "/#skills" },
-    { label: "연락", href: "/#contact" }
+    { label: "소개", href: "/portfolio#about" },
+    { label: "프로젝트", href: "/portfolio#projects" },
+    { label: "기술", href: "/portfolio#skills" },
+    { label: "연락", href: "/portfolio#contact" }
   ],
   summaryCards: [
     {
@@ -43,7 +43,7 @@ const portfolioKo: Partial<PortfolioData> = {
   ],
   education: [
     {
-      date: "2026년 12월",
+      date: "2026년 5월",
       title: "New York University, Tandon School of Engineering",
       subtitle:
         "B.S. in Business & Technology Management / Finance Concentration / Minors in Computer Science and Mathematics"
@@ -51,19 +51,19 @@ const portfolioKo: Partial<PortfolioData> = {
   ],
   certifications: [
     {
-      date: "유효",
+      date: "2026",
       title: "Microsoft Power BI Data Analyst Associate (PL-300)",
       subtitle: "Microsoft",
       href: "https://learn.microsoft.com/en-us/users/GideokMin-2923/credentials/C706D1FCE04DF185?ref=https%3a%2f%2fwww.linkedin.com%2f"
     },
     {
-      date: "유효",
+      date: "2025",
       title: "AWS Certified Cloud Practitioner",
       subtitle: "Amazon Web Services",
       href: "https://www.credly.com/badges/fe4a2ceb-3737-4e12-88e4-c5717aab8a92"
     },
     {
-      date: "유효",
+      date: "2023",
       title: "Microsoft Office Specialist Expert",
       subtitle: "Excel and Word",
       href: "https://www.credly.com/badges/214ca656-b76e-4e58-823d-a3ddd8b94330"
@@ -71,10 +71,225 @@ const portfolioKo: Partial<PortfolioData> = {
   ],
   roleOptions: [
     { key: "all", label: "전체" },
-    { key: "data", label: "데이터 / 분석" },
-    { key: "finance", label: "Finance / FP&A" },
-    { key: "product", label: "프로덕트 / 스타트업" }
+    { key: "data", label: "Data Analyst (Engineer)" },
+    { key: "finance", label: "Financial Analyst (FP&A)" },
+    { key: "product", label: "Product & Strategy" }
   ],
+  roleLenses: {
+    all: {
+      title: "Entry-Level Data, Finance, and Product Strategy Candidate",
+      intro:
+        "저는 복잡한 비즈니스 질문을 팀이 실제로 쓸 수 있는 분석, 모델, 워크플로우로 바꿉니다.",
+      introParagraphs: [
+        "현재 데이터/분석, Finance/FP&A, 그리고 product 또는 startup strategy 관련 신입 포지션을 목표로 하고 있습니다. 이 포트폴리오는 리크루터가 채용 포지션에 맞는 제 작업을 빠르게 볼 수 있도록 의도적으로 구성했습니다.",
+        "스타트업, 금융, 프로젝트 환경 전반에서 KPI 설계, SQL 및 Python 분석, forecasting, dashboarding, product scoping, content strategy, cross-functional execution을 경험했습니다."
+      ],
+      entryDescription: "전체 포트폴리오를 보면서 모든 트랙을 함께 살펴보세요.",
+      skillCards: [
+        {
+          title: "Data & Analytics",
+          description:
+            "SQL, Python, 대시보드, 구조화된 분석을 통해 raw data를 실제 비즈니스 인사이트로 바꾸는 역량입니다.",
+          chips: ["SQL", "Python", "Power BI", "Tableau"]
+        },
+        {
+          title: "Finance & Planning",
+          description:
+            "재무 모델링, KPI 리포팅, 시나리오 기반 사고를 통해 성과와 의사결정을 지원합니다.",
+          chips: ["Excel", "Forecasting", "Unit Economics", "KPI Analysis"]
+        },
+        {
+          title: "Product & Execution",
+          description:
+            "제품 스코핑, cross-functional execution, startup-oriented problem solving을 measurable outcome 중심으로 수행합니다.",
+          chips: ["MVP Scoping", "Product Strategy", "Cross-functional", "Dashboarding"]
+        }
+      ],
+      badges: [
+        "Python",
+        "SQL",
+        "Power BI",
+        "Excel",
+        "Financial Modeling",
+        "Product Strategy",
+        "KPI Analysis",
+        "Dashboarding"
+      ],
+      projectOrder: [
+        "clink-product-strategy",
+        "iam-financial-model-and-unit-economics",
+        "customer-review-analysis",
+        "automatic-portfolio-risk-management",
+        "market-news-sentiment-sp500-direction",
+        "alphatalk-investment-ai-agent",
+        "global-market-intelligence-platform",
+        "optimal-order-placement",
+        "linear-programming-optimization",
+        "iam-influencer-marketing-platform",
+        "myindigo-accessibility-ai-agent"
+      ]
+    },
+    data: {
+      title: "Data Analyst / Data Engineering Candidate",
+      intro:
+        "저는 지저분한 데이터를 정리하고, 신뢰할 수 있는 파이프라인을 만들고, raw input을 decision-ready analysis로 바꿉니다.",
+      whyFit:
+        "SAP 데이터, BI 리포팅, API 수집, 고객 분석, 자동화된 포트폴리오 워크플로우 경험이 있습니다.",
+      introParagraphs: [
+        "현재 지저분한 source data를 다루고, 신뢰할 수 있는 analytical workflow를 만들고, 팀이 믿고 쓸 수 있는 데이터를 제공하는 entry-level Data Analyst / Data Engineering 역할을 목표로 하고 있습니다.",
+        "제 프로젝트는 SQL 및 Python 분석, API 기반 수집, time-series 정렬, dashboarding, customer review analytics, 그리고 raw input을 model-ready 또는 decision-ready dataset으로 바꾸는 자동화 파이프라인까지 폭넓게 담고 있습니다."
+      ],
+      entryDescription: "SQL, Python, 데이터 파이프라인, 대시보드 중심으로 보고 싶을 때.",
+      skillCards: [
+        {
+          title: "Analytics Stack",
+          description:
+            "SQL과 Python 기반 분석으로 KPI 리포팅, 세그멘테이션, time-series workflow, decision support를 수행합니다.",
+          chips: ["SQL", "Python", "Pandas", "NumPy"]
+        },
+        {
+          title: "Pipelines & Data Prep",
+          description:
+            "API 수집, ETL-style 정제, time-series alignment, model-ready dataset creation을 structured/unstructured data 전반에서 다뤘습니다.",
+          chips: ["API Pipelines", "ETL", "PostgreSQL", "Data Cleaning"]
+        },
+        {
+          title: "BI & Delivery",
+          description:
+            "Power BI, Tableau, clear reporting output을 통해 business user가 바로 활용할 수 있는 인사이트를 전달합니다.",
+          chips: ["Power BI", "Tableau", "Dashboards", "KPI Reporting"]
+        }
+      ],
+      badges: [
+        "SQL",
+        "Python",
+        "Pandas",
+        "Power BI",
+        "Tableau",
+        "PostgreSQL",
+        "API Pipelines",
+        "ETL",
+        "Data Cleaning",
+        "KPI Dashboards"
+      ],
+      projectOrder: [
+        "customer-review-analysis",
+        "market-news-sentiment-sp500-direction",
+        "automatic-portfolio-risk-management",
+        "alphatalk-investment-ai-agent",
+        "optimal-order-placement",
+        "linear-programming-optimization",
+        "myindigo-accessibility-ai-agent",
+        "global-market-intelligence-platform"
+      ]
+    },
+    finance: {
+      title: "Financial Analyst / FP&A Candidate",
+      intro:
+        "저는 재무 모델, KPI 리포팅, 시나리오 분석을 연결해 성과를 설명하고 더 나은 의사결정을 지원합니다.",
+      whyFit:
+        "SAP 기반 리포팅, unit economics, portfolio analytics, finance dashboard 경험이 있습니다.",
+      introParagraphs: [
+        "현재 modeling, KPI reporting, structured analysis를 바탕으로 성과를 설명하고 더 나은 운영 의사결정을 지원하는 entry-level Financial Analyst / FP&A 역할을 목표로 하고 있습니다.",
+        "재무 모델링, variance-style thinking, scenario planning, portfolio analytics, unit economics, dashboarding 경험을 통해 business driver를 보다 명확한 planning 및 reporting output으로 연결하는 작업에 강점이 있습니다."
+      ],
+      entryDescription: "재무 모델링, 계획, 리포팅, 운영 의사결정 중심으로 보고 싶을 때.",
+      skillCards: [
+        {
+          title: "Financial Modeling",
+          description:
+            "pricing, unit economics, portfolio logic, business driver를 반영한 모델을 만들어 더 명확한 의사결정을 지원했습니다.",
+          chips: ["Excel", "Financial Modeling", "Unit Economics", "Scenario Planning"]
+        },
+        {
+          title: "Reporting & KPI Analysis",
+          description:
+            "KPI reporting, dashboard output, structured performance analysis를 실제 운영 질문과 연결해 다뤘습니다.",
+          chips: ["Power BI", "KPI Reporting", "Forecasting", "Variance Thinking"]
+        },
+        {
+          title: "Finance Data Context",
+          description:
+            "finance data, planning assumption, analytical workflow를 reporting과 project context 모두에서 연결해왔습니다.",
+          chips: ["SAP Data", "Portfolio Analytics", "Planning", "Decision Support"]
+        }
+      ],
+      badges: [
+        "Excel",
+        "Financial Modeling",
+        "FP&A",
+        "Forecasting",
+        "Variance Analysis",
+        "Power BI",
+        "SAP Data",
+        "Unit Economics",
+        "Scenario Planning",
+        "Portfolio Analytics"
+      ],
+      projectOrder: [
+        "iam-financial-model-and-unit-economics",
+        "global-market-intelligence-platform",
+        "automatic-portfolio-risk-management",
+        "linear-programming-optimization",
+        "market-news-sentiment-sp500-direction",
+        "optimal-order-placement",
+        "customer-review-analysis",
+        "alphatalk-investment-ai-agent"
+      ]
+    },
+    product: {
+      title: "Product & Strategy Candidate",
+      intro:
+        "저는 user problem과 business goal을 scoped MVP, measurable KPI, execution plan으로 바꿉니다.",
+      whyFit:
+        "MVP scoping, growth operations, AI product logic, cross-functional execution 경험이 있습니다.",
+      introParagraphs: [
+        "현재 user pain point, business goal, technical constraint를 더 명확한 product direction과 execution으로 연결하는 product-focused startup 역할을 목표로 하고 있습니다.",
+        "MVP scoping, KPI design, marketplace logic, AI product framing, growth 및 content strategy, 그리고 개발자·운영·비즈니스 이해관계자와의 cross-functional execution 경험을 쌓아왔습니다."
+      ],
+      entryDescription: "MVP 스코핑, 성장, AI 제품 로직, 스타트업 실행 중심으로 보고 싶을 때.",
+      skillCards: [
+        {
+          title: "Product Framing",
+          description:
+            "user pain point와 business goal을 더 명확한 problem definition, product direction, MVP scope로 바꾸는 역량입니다.",
+          chips: ["MVP Scoping", "User Problems", "Product Strategy", "KPI Design"]
+        },
+        {
+          title: "Growth & Go-to-Market",
+          description:
+            "marketplace logic, content planning, growth operation, positioning을 early-stage product 관점에서 다뤘습니다.",
+          chips: ["Go-to-Market", "Growth", "Content Strategy", "Startup Operations"]
+        },
+        {
+          title: "Execution & Analytics",
+          description:
+            "developers 및 business stakeholder와 cross-functional하게 일하며 metrics를 product decision에 연결합니다.",
+          chips: ["Cross-functional", "Product Analytics", "Execution", "AI Product Logic"]
+        }
+      ],
+      badges: [
+        "Product Strategy",
+        "MVP Scoping",
+        "KPI Design",
+        "User Research",
+        "Go-to-Market",
+        "Startup Operations",
+        "Growth",
+        "Cross-functional Execution",
+        "Product Analytics"
+      ],
+      projectOrder: [
+        "clink-product-strategy",
+        "iam-influencer-marketing-platform",
+        "global-market-intelligence-platform",
+        "myindigo-accessibility-ai-agent",
+        "alphatalk-investment-ai-agent",
+        "iam-financial-model-and-unit-economics",
+        "customer-review-analysis"
+      ]
+    }
+  },
   skillGroups: [
     {
       title: "데이터 분석",
@@ -229,30 +444,30 @@ const projectKo: Record<string, ProjectTranslation> = {
     kicker: "Finance / FP&A / 유닛 이코노믹스",
     date: "2025",
     summary:
-      "가격, 비용 구조, 사용 가정을 연결해 AI 인플루언서 마케팅 플랫폼의 확장 가능성을 검증하는 scenario-based unit economics model을 설계했습니다.",
+      "AI 인플루언서 마케팅 플랫폼의 break-even timing, monthly burn, runway, 그리고 $150K pre-seed funding ask를 중심으로 scenario-based financial model을 설계했습니다.",
     description:
-      "이 케이스 스터디는 IAM이 단순한 제품 아이디어를 넘어 실제로 확장 가능한 비즈니스가 될 수 있는지 contribution margin, break-even timing, scenario-based profitability를 중심으로 검토한 프로젝트입니다.",
+      "이 케이스 스터디는 IAM이 실제로 확장 가능한 비즈니스가 될 수 있는지 pricing, cost structure, usage assumption을 break-even timing, cash burn, runway, funding need와 연결해 검토한 프로젝트입니다.",
     problem:
       "좋은 제품 개념도 실행 가능한 비즈니스 모델이 필요합니다. IAM이 지속 가능한 economics를 가질 수 있는지 확인하기 위해 pricing, user behavior, variable cost, operating assumption을 하나의 structured financial model로 연결할 필요가 있었습니다.",
     ownership: [
       "transaction과 subscription revenue를 포함한 business model 설계",
-      "성장과 수익성 검증을 위한 scenario-based financial framework 설계",
+      "break-even, burn, runway 검토를 위한 scenario-based financial framework 설계",
       "API usage와 operating expense를 포함한 cost-structure modeling",
-      "product usage assumption을 finance-ready planning logic로 번역"
+      "product usage assumption을 finance-ready planning logic와 funding need로 번역"
     ],
     solution: [
       "$24.9 per-transaction analytics tool과 $149.9/month subscription dashboard를 기반으로 dual-revenue model을 설계했습니다.",
       "API usage를 포함한 variable cost와 fixed infrastructure, operating cost를 분리해 cost structure를 정리했습니다.",
-      "pricing, cost structure, usage assumption을 3-scenario financial model로 연결해 contribution margin과 break-even timing을 검토했습니다.",
-      "feature assumption이 scalability와 profitability 논리로 이어지도록 IAM을 단순한 제품이 아니라 business case로 프레이밍했습니다."
+      "pricing, cost structure, usage assumption을 3-scenario financial model로 연결해 contribution margin, break-even timing, runway를 검토했습니다.",
+      "BEP를 M22로 확인하고, scenario별 burn rate를 측정한 뒤, downside case를 바탕으로 $150K pre-seed ask를 도출했습니다."
     ],
     results: [
-      { value: "3 scenarios", label: "수익성 프레임워크" },
-      { value: "~$2", label: "사용자당 API 비용 가정" },
-      { value: "Unit economics", label: "비즈니스 타당성 관점" }
+      { value: "M22", label: "손익분기 시점" },
+      { value: "M19", label: "최저 현금 시점" },
+      { value: "$150K", label: "프리시드 투자 유치 규모" }
     ],
     learned:
-      "이 프로젝트는 product assumption과 financial logic를 연결하는 역량을 강화해줬습니다. pricing, usage behavior, cost structure가 함께 모델링되어야 제품이 실제 비즈니스로 확장 가능한지 평가할 수 있다는 점을 더 분명히 배웠습니다.",
+      "이 프로젝트는 product assumption과 financial logic를 연결하는 역량을 강화해줬습니다. pricing이나 revenue growth만이 아니라, 언제 break-even 하는지, 그 전까지 얼마나 cash를 burn하는지, 그리고 거기까지 가기 위해 얼마의 funding이 필요한지까지 함께 모델링해야 한다는 점을 더 분명히 배웠습니다.",
     links: [
       {
         label: "재무 발표자료",
@@ -925,11 +1140,18 @@ const projectKo: Record<string, ProjectTranslation> = {
 export const chromeCopy = {
   en: {
     contactMe: "Contact Me",
-    portraitNote: "NYU Tandon / Data, Product, and Finance",
+    portraitNote: "NYU Tandon\nData, Finance, and Product",
     viewingAsRecruiter: "Viewing as recruiter",
-    filterHeading: "Filter projects by role",
-    filterHelper: "Start with the recruiter lens that best matches the role you are hiring for.",
+    filterHeading: "Choose the hiring lens",
+    filterHelper: "View the portfolio through the role you are hiring for.",
     filterCurrent: "Current view",
+    entryEyebrow: "Sean Min / Portfolio",
+    entryHeading: "Which hiring lens are you looking for?",
+    entrySubtitle:
+      "Choose the position you are hiring for first, and I will lead with the most relevant work.",
+    entryCta: "Open Portfolio",
+    entryHint: "You can switch lenses again anytime inside the portfolio.",
+    entrySelected: "Selected",
     education: "Education",
     certifications: "Certifications",
     skills: "Skills",
@@ -960,18 +1182,25 @@ export const chromeCopy = {
       ko: "한국어"
     },
     roleLabels: {
-      data: "Data / Analytics",
-      finance: "Finance / FP&A",
-      product: "Product / Startup"
+      data: "Data Analyst (Engineer)",
+      finance: "Financial Analyst (FP&A)",
+      product: "Product & Strategy"
     } satisfies Record<RecruiterRole, string>
   },
   ko: {
     contactMe: "문의하기",
-    portraitNote: "NYU Tandon / 데이터, 프로덕트, 파이낸스",
+    portraitNote: "NYU Tandon\n데이터, 파이낸스, 프로덕트",
     viewingAsRecruiter: "리크루터 관점으로 보기",
-    filterHeading: "포지션별 프로젝트 보기",
-    filterHelper: "채용 중인 역할에 가장 가까운 관점으로 먼저 프로젝트를 살펴보세요.",
+    filterHeading: "채용 관점을 선택하세요",
+    filterHelper: "채용하려는 포지션의 관점에서 이 포트폴리오를 보세요.",
     filterCurrent: "현재 보기",
+    entryEyebrow: "Sean Min / Portfolio",
+    entryHeading: "어떤 포지션 관점에서 보고 계신가요?",
+    entrySubtitle:
+      "채용하시는 포지션을 먼저 선택하시면, 가장 관련도 높은 프로젝트부터 보여드립니다.",
+    entryCta: "포트폴리오 보기",
+    entryHint: "포트폴리오 안에서도 언제든 관점을 다시 바꿀 수 있습니다.",
+    entrySelected: "선택됨",
     education: "학력",
     certifications: "자격증",
     skills: "기술",
@@ -1002,9 +1231,9 @@ export const chromeCopy = {
       ko: "한국어"
     },
     roleLabels: {
-      data: "데이터 / 분석",
-      finance: "Finance / FP&A",
-      product: "프로덕트 / 스타트업"
+      data: "Data Analyst (Engineer)",
+      finance: "Financial Analyst (FP&A)",
+      product: "Product & Strategy"
     } satisfies Record<RecruiterRole, string>
   }
 } satisfies Record<
@@ -1016,6 +1245,12 @@ export const chromeCopy = {
     filterHeading: string;
     filterHelper: string;
     filterCurrent: string;
+    entryEyebrow: string;
+    entryHeading: string;
+    entrySubtitle: string;
+    entryCta: string;
+    entryHint: string;
+    entrySelected: string;
     education: string;
     certifications: string;
     skills: string;

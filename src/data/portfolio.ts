@@ -2,11 +2,11 @@ import type { PortfolioData, Project } from "@/types/portfolio";
 
 export const portfolio: PortfolioData = {
   name: "Sean Min",
-  title: "Entry-Level Data, Product, and Finance Candidate",
+  title: "Entry-Level Data, Finance, and Product Strategy Candidate",
   subtitle:
-    "I connect analytics, product thinking, and business context to turn messy questions into structured decisions.",
+    "I combine analytics, finance, and product thinking to turn messy business questions into structured decisions, measurable workflows, and execution-ready insights.",
   introLead:
-    "I build recruiter-friendly case studies around the way I actually work: define the problem, structure the data, clarify the decision, and turn that into action.",
+    "My work sits where data, finance, and product execution meet.",
   introCopy: [
     "I am a Business & Technology Management student at NYU Tandon with a Finance concentration and minors in Computer Science and Mathematics. My work sits at the intersection of analytics, product strategy, and operational decision-making.",
     "I am targeting entry-level Data Analyst, Data Engineering, Financial Analyst / FP&A, and product-focused startup roles. This portfolio is intentionally structured so recruiters can filter the work that best matches the role they are hiring for.",
@@ -15,10 +15,10 @@ export const portfolio: PortfolioData = {
   profileImageAlt:
     "Sean Min in a graduation gown by the East River with the New York City skyline in the background.",
   navigation: [
-    { label: "About", href: "/#about" },
-    { label: "Projects", href: "/#projects" },
-    { label: "Skills", href: "/#skills" },
-    { label: "Contact", href: "/#contact" }
+    { label: "About", href: "/portfolio#about" },
+    { label: "Projects", href: "/portfolio#projects" },
+    { label: "Skills", href: "/portfolio#skills" },
+    { label: "Contact", href: "/portfolio#contact" }
   ],
   externalLinks: [
     { label: "gideokmin@gmail.com", href: "mailto:gideokmin@gmail.com" },
@@ -49,7 +49,7 @@ export const portfolio: PortfolioData = {
   ],
   education: [
     {
-      date: "Dec 2026",
+      date: "May 2026",
       title: "New York University, Tandon School of Engineering",
       subtitle:
         "B.S. in Business & Technology Management / Finance Concentration / Minors in Computer Science and Mathematics"
@@ -57,19 +57,19 @@ export const portfolio: PortfolioData = {
   ],
   certifications: [
     {
-      date: "Active",
+      date: "2026",
       title: "Microsoft Power BI Data Analyst Associate (PL-300)",
       subtitle: "Microsoft",
       href: "https://learn.microsoft.com/en-us/users/GideokMin-2923/credentials/C706D1FCE04DF185?ref=https%3a%2f%2fwww.linkedin.com%2f"
     },
     {
-      date: "Active",
+      date: "2025",
       title: "AWS Certified Cloud Practitioner",
       subtitle: "Amazon Web Services",
       href: "https://www.credly.com/badges/fe4a2ceb-3737-4e12-88e4-c5717aab8a92"
     },
     {
-      date: "Active",
+      date: "2023",
       title: "Microsoft Office Specialist Expert",
       subtitle: "Excel and Word",
       href: "https://www.credly.com/badges/214ca656-b76e-4e58-823d-a3ddd8b94330"
@@ -77,10 +77,225 @@ export const portfolio: PortfolioData = {
   ],
   roleOptions: [
     { key: "all", label: "All" },
-    { key: "data", label: "Data / Analytics" },
-    { key: "finance", label: "Finance / FP&A" },
-    { key: "product", label: "Product / Startup" }
+    { key: "data", label: "Data Analyst (Engineer)" },
+    { key: "finance", label: "Financial Analyst (FP&A)" },
+    { key: "product", label: "Product & Strategy" }
   ],
+  roleLenses: {
+    all: {
+      title: "Entry-Level Data, Finance, and Product Strategy Candidate",
+      intro:
+        "I turn messy business questions into analysis, models, and workflows teams can actually use.",
+      introParagraphs: [
+        "I am targeting entry-level roles across data and analytics, finance and FP&A, and product or startup strategy. This portfolio is intentionally structured so recruiters can quickly view the version of my work that best matches the role they are hiring for.",
+        "Across startup, banking, and project environments, I have worked on KPI design, SQL and Python analysis, forecasting, dashboarding, product scoping, content strategy, and cross-functional execution."
+      ],
+      entryDescription: "Start with the full portfolio and explore every track.",
+      skillCards: [
+        {
+          title: "Data & Analytics",
+          description:
+            "SQL, Python, dashboards, and structured analysis for turning raw data into usable business insight.",
+          chips: ["SQL", "Python", "Power BI", "Tableau"]
+        },
+        {
+          title: "Finance & Planning",
+          description:
+            "Financial modeling, KPI reporting, and scenario-based thinking for performance and decision support.",
+          chips: ["Excel", "Forecasting", "Unit Economics", "KPI Analysis"]
+        },
+        {
+          title: "Product & Execution",
+          description:
+            "Product scoping, cross-functional execution, and startup-oriented problem solving grounded in measurable outcomes.",
+          chips: ["MVP Scoping", "Product Strategy", "Cross-functional", "Dashboarding"]
+        }
+      ],
+      badges: [
+        "Python",
+        "SQL",
+        "Power BI",
+        "Excel",
+        "Financial Modeling",
+        "Product Strategy",
+        "KPI Analysis",
+        "Dashboarding"
+      ],
+      projectOrder: [
+        "clink-product-strategy",
+        "iam-financial-model-and-unit-economics",
+        "customer-review-analysis",
+        "automatic-portfolio-risk-management",
+        "market-news-sentiment-sp500-direction",
+        "alphatalk-investment-ai-agent",
+        "global-market-intelligence-platform",
+        "optimal-order-placement",
+        "linear-programming-optimization",
+        "iam-influencer-marketing-platform",
+        "myindigo-accessibility-ai-agent"
+      ]
+    },
+    data: {
+      title: "Data Analyst / Data Engineering Candidate",
+      intro:
+        "I clean messy data, build reliable pipelines, and turn raw inputs into decision-ready analysis.",
+      whyFit:
+        "Experience across SAP data, BI reporting, API collection, customer analytics, and automated portfolio workflows.",
+      introParagraphs: [
+        "I am targeting entry-level Data Analyst and Data Engineering roles where I can work close to messy source data, build reliable analytical workflows, and help teams trust the numbers they use.",
+        "My projects span SQL and Python analysis, API-based collection, time-series alignment, dashboarding, customer review analytics, and automation pipelines that move from raw inputs to model-ready or decision-ready datasets."
+      ],
+      entryDescription: "For SQL, Python, dashboards, pipelines, and analytics workflows.",
+      skillCards: [
+        {
+          title: "Analytics Stack",
+          description:
+            "Hands-on analysis in SQL and Python for KPI reporting, segmentation, time-series workflows, and decision support.",
+          chips: ["SQL", "Python", "Pandas", "NumPy"]
+        },
+        {
+          title: "Pipelines & Data Prep",
+          description:
+            "API collection, ETL-style cleaning, time-series alignment, and model-ready dataset creation across structured and unstructured data.",
+          chips: ["API Pipelines", "ETL", "PostgreSQL", "Data Cleaning"]
+        },
+        {
+          title: "BI & Delivery",
+          description:
+            "Dashboarding and insight delivery through Power BI, Tableau, and clear reporting outputs for business users.",
+          chips: ["Power BI", "Tableau", "Dashboards", "KPI Reporting"]
+        }
+      ],
+      badges: [
+        "SQL",
+        "Python",
+        "Pandas",
+        "Power BI",
+        "Tableau",
+        "PostgreSQL",
+        "API Pipelines",
+        "ETL",
+        "Data Cleaning",
+        "KPI Dashboards"
+      ],
+      projectOrder: [
+        "customer-review-analysis",
+        "market-news-sentiment-sp500-direction",
+        "automatic-portfolio-risk-management",
+        "alphatalk-investment-ai-agent",
+        "optimal-order-placement",
+        "linear-programming-optimization",
+        "myindigo-accessibility-ai-agent",
+        "global-market-intelligence-platform"
+      ]
+    },
+    finance: {
+      title: "Financial Analyst / FP&A Candidate",
+      intro:
+        "I use financial models, KPI reporting, and scenario analysis to explain performance and support better decisions.",
+      whyFit:
+        "Experience across SAP reporting, unit economics, portfolio analytics, and finance-focused dashboards.",
+      introParagraphs: [
+        "I am targeting entry-level Financial Analyst and FP&A roles where I can use modeling, KPI reporting, and structured analysis to explain performance and support better operating decisions.",
+        "My work includes financial modeling, variance-style thinking, scenario planning, portfolio analytics, unit economics, and dashboarding, with experience connecting business drivers to clearer planning and reporting outputs."
+      ],
+      entryDescription: "For financial modeling, planning, reporting, and operating decisions.",
+      skillCards: [
+        {
+          title: "Financial Modeling",
+          description:
+            "Built models around pricing, unit economics, portfolio logic, and business drivers to support clearer decisions.",
+          chips: ["Excel", "Financial Modeling", "Unit Economics", "Scenario Planning"]
+        },
+        {
+          title: "Reporting & KPI Analysis",
+          description:
+            "Worked with KPI reporting, dashboard outputs, and structured performance analysis tied to operating questions.",
+          chips: ["Power BI", "KPI Reporting", "Forecasting", "Variance Thinking"]
+        },
+        {
+          title: "Finance Data Context",
+          description:
+            "Experience connecting finance data, planning assumptions, and analytical workflows across reporting and project settings.",
+          chips: ["SAP Data", "Portfolio Analytics", "Planning", "Decision Support"]
+        }
+      ],
+      badges: [
+        "Excel",
+        "Financial Modeling",
+        "FP&A",
+        "Forecasting",
+        "Variance Analysis",
+        "Power BI",
+        "SAP Data",
+        "Unit Economics",
+        "Scenario Planning",
+        "Portfolio Analytics"
+      ],
+      projectOrder: [
+        "iam-financial-model-and-unit-economics",
+        "global-market-intelligence-platform",
+        "automatic-portfolio-risk-management",
+        "linear-programming-optimization",
+        "market-news-sentiment-sp500-direction",
+        "optimal-order-placement",
+        "customer-review-analysis",
+        "alphatalk-investment-ai-agent"
+      ]
+    },
+    product: {
+      title: "Product & Strategy Candidate",
+      intro:
+        "I turn user problems and business goals into scoped MVPs, measurable KPIs, and execution plans.",
+      whyFit:
+        "Experience across MVP scoping, growth operations, AI product logic, and cross-functional execution.",
+      introParagraphs: [
+        "I am targeting product-focused startup roles where I can help turn user pain points, business goals, and technical constraints into clearer product direction and execution.",
+        "My experience includes MVP scoping, KPI design, marketplace logic, AI product framing, growth and content strategy, and cross-functional work with developers, operators, and business stakeholders."
+      ],
+      entryDescription: "For MVP scoping, growth, AI product logic, and startup execution.",
+      skillCards: [
+        {
+          title: "Product Framing",
+          description:
+            "Translate user pain points and business goals into sharper problem definitions, product direction, and MVP scope.",
+          chips: ["MVP Scoping", "User Problems", "Product Strategy", "KPI Design"]
+        },
+        {
+          title: "Growth & Go-to-Market",
+          description:
+            "Built experience in marketplace logic, content planning, growth operations, and positioning for early-stage products.",
+          chips: ["Go-to-Market", "Growth", "Content Strategy", "Startup Operations"]
+        },
+        {
+          title: "Execution & Analytics",
+          description:
+            "Work cross-functionally with developers and business stakeholders while using metrics to guide product decisions.",
+          chips: ["Cross-functional", "Product Analytics", "Execution", "AI Product Logic"]
+        }
+      ],
+      badges: [
+        "Product Strategy",
+        "MVP Scoping",
+        "KPI Design",
+        "User Research",
+        "Go-to-Market",
+        "Startup Operations",
+        "Growth",
+        "Cross-functional Execution",
+        "Product Analytics"
+      ],
+      projectOrder: [
+        "clink-product-strategy",
+        "iam-influencer-marketing-platform",
+        "global-market-intelligence-platform",
+        "myindigo-accessibility-ai-agent",
+        "alphatalk-investment-ai-agent",
+        "iam-financial-model-and-unit-economics",
+        "customer-review-analysis"
+      ]
+    }
+  },
   skillGroups: [
     {
       title: "Data Analysis",
@@ -131,6 +346,9 @@ export const projects: Project[] = [
     featured: true,
     recruiterNote:
       "Featured case study for product and startup-oriented recruiters, with strong cross-functional signal for analytical roles as well.",
+    roleRelevance: {
+      product: "Relevant to Product: MVP scoping, user framing, and cross-functional execution"
+    },
     roles: ["product"],
     stack: ["Product Strategy", "PM", "Content Planning", "Operations", "Growth"],
     ownership: [
@@ -182,6 +400,11 @@ export const projects: Project[] = [
       "This capstone focused on an AI-powered global market intelligence and portfolio analytics platform for beginner investors who need more structured ways to evaluate risk, diversification, and portfolio quality.",
     featured: false,
     featuredRoles: ["product"],
+    roleRelevance: {
+      data: "Relevant to DA/DE: analytical logic and finance data interpretation",
+      finance: "Relevant to FP&A: portfolio theory, risk-return framing, and decision support",
+      product: "Relevant to Product: beginner-user framing and MVP logic"
+    },
     roles: ["data", "finance", "product"],
     stack: ["Portfolio Analytics", "Financial Modeling", "CML", "MVP Planning"],
     ownership: [
@@ -230,6 +453,9 @@ export const projects: Project[] = [
     description:
       "IAM was designed to help brands identify higher-fit influencers in new markets and help micro-influencers access more structured partnership opportunities, especially in cross-border campaigns such as K-beauty expansion.",
     featured: false,
+    roleRelevance: {
+      product: "Relevant to Product: marketplace workflow, ROI simulation, and feature scoping"
+    },
     roles: ["product"],
     stack: ["AI Product", "Marketplace Design", "ROI Prediction", "Product Strategy"],
     ownership: [
@@ -283,41 +509,46 @@ export const projects: Project[] = [
     date: "2025",
     label: "Pricing -> Cost Structure\n3-Scenario Model",
     visualStyle: "financial-deck",
-    visualSrc: "/images/projects/iam-financial/cover-v2.png",
+    visualSrc: "/images/projects/iam-financial/Untitled design (1).pdf",
     visualAlt: "IAM financial analysis presentation preview",
     summary:
-      "Built the financial framework for an AI influencer-marketing platform by connecting pricing, cost structure, and usage assumptions into a scenario-based unit economics model.",
+      "Built a scenario-based financial model for an AI influencer-marketing platform, focusing on break-even timing, monthly burn, runway, and a $150K pre-seed funding ask.",
     description:
-      "This case study focused on whether IAM could scale as a viable business, not just as a product concept, by testing contribution margin, break-even timing, and scenario-based profitability.",
+      "This case study tested whether IAM could scale as a viable business by linking pricing, cost structure, and usage assumptions to break-even timing, cash burn, runway, and funding needs.",
     featured: false,
     featuredRoles: ["finance"],
+    roleRelevance: {
+      finance: "Relevant to FP&A: pricing, cost structure, and scenario-based unit economics",
+      product: "Relevant to Product: business-model validation and scalability logic"
+    },
     roles: ["finance"],
     stack: ["Financial Modeling", "Unit Economics", "Scenario Planning", "Business Analysis"],
     ownership: [
       "Business model design across transaction and subscription revenue streams",
-      "Scenario-based financial framework for growth and profitability testing",
+      "Scenario-based financial framework for break-even, burn, and runway testing",
       "Cost-structure modeling across API usage and operating expenses",
-      "Translation of product usage assumptions into finance-ready planning logic"
+      "Translation of product usage assumptions into finance-ready planning logic and funding needs"
     ],
     metrics: [
-      { value: "$24.9", label: "per-transaction analytics tool" },
-      { value: "$149.9", label: "monthly subscription dashboard" }
+      { value: "M22", label: "break-even point" },
+      { value: "M19", label: "lowest cash point" },
+      { value: "$150K", label: "pre-seed ask" }
     ],
     problem:
       "A strong product concept still needs a viable business model. The challenge was to test whether IAM could support sustainable economics by linking pricing, user behavior, variable costs, and operating assumptions into a structured financial model.",
     solution: [
       "Built a dual-revenue model around a $24.9 per-transaction analytics tool and a $149.9 per month subscription dashboard.",
       "Separated variable costs, including API usage estimated at about $2 per user, from fixed infrastructure and operating costs.",
-      "Connected pricing, cost structure, and usage assumptions into a three-scenario financial model to evaluate contribution margin and break-even timing.",
-      "Used the model to frame IAM as a business case, not only a product concept, by tying feature assumptions back to scalability and profitability logic."
+      "Connected pricing, cost structure, and usage assumptions into a three-scenario financial model to evaluate contribution margin, break-even timing, and runway.",
+      "Identified break-even at Month 22, measured monthly burn across scenarios, and used the downside case to frame a $150K pre-seed ask."
     ],
     results: [
-      { value: "3 scenarios", label: "profitability framework" },
-      { value: "~$2", label: "API cost per user assumption" },
-      { value: "Unit economics", label: "business viability lens" }
+      { value: "M22", label: "break-even month" },
+      { value: "M19", label: "minimum cash point" },
+      { value: "$150K", label: "pre-seed funding ask" }
     ],
     learned:
-      "This project strengthened my ability to connect product assumptions with financial logic. It showed how pricing, usage behavior, and cost structure need to be modeled together when evaluating whether a product can scale into a real business.",
+      "This project strengthened my ability to connect product assumptions with financial logic. It showed that a useful financial model is not just about pricing or revenue growth, but about when the business breaks even, how much cash it burns before then, and how much funding is required to get there.",
     links: [
       {
         label: "Financial Deck",
@@ -340,6 +571,11 @@ export const projects: Project[] = [
     featured: false,
     featuredRoles: ["data"],
     recruiterNote: "Strong fit for data and analytics recruiters looking for end-to-end analysis.",
+    roleRelevance: {
+      data: "Relevant to DA/DE: text analytics, sentiment scoring, and clustering",
+      finance: "Relevant to FP&A: CX insights tied to retention and operating priorities",
+      product: "Relevant to Product: customer pain points translated into service improvements"
+    },
     roles: ["data"],
     stack: ["Python", "Pandas", "VADER", "K-Means", "Tableau"],
     ownership: [
@@ -357,6 +593,8 @@ export const projects: Project[] = [
       "Although a large volume of customer reviews was available, Fashion Nova lacked a structured way to quantify recurring CX issues and prioritize improvements. Complaints around customer service and order fulfillment appeared repeatedly, but were not being translated into actionable insights.",
     caseStudyOverviewTitle: "CX Diagnosis and Marketing Strategy",
     caseStudyProblemTitle: "Three insight tracks",
+    caseStudyVisualMode: "panel",
+    panelVisualHiddenSteps: [2, 3, 7],
     solution: [
       "Built a Python and Pandas pipeline for preprocessing, tokenization, and review-data cleaning.",
       "Applied VADER sentiment analysis to score each review from negative 1 to positive 1.",
@@ -529,6 +767,11 @@ export const projects: Project[] = [
     description:
       "This project focused on the data pipeline and orchestration layer behind an investment analysis service for Mirae Asset Securities, turning noisy structured and unstructured market inputs into a single actionable output.",
     featured: false,
+    roleRelevance: {
+      data: "Relevant to DA/DE: multi-source ingestion and signal aggregation workflow",
+      finance: "Relevant to FP&A: market, disclosure, and text signals in one decision layer",
+      product: "Relevant to Product: AI assistant workflow and user-facing recommendation flow"
+    },
     roles: ["data", "finance"],
     stack: ["Data Engineering", "LLM Pipeline", "FinBERT", "KakaoTalk"],
     ownership: [
@@ -570,6 +813,10 @@ export const projects: Project[] = [
     description:
       "This personal project focused on the data pipeline and automation layer behind a risk-based portfolio management workflow, combining market data ingestion, volatility modeling, rebalance logic, and deployment-ready scheduling.",
     featured: false,
+    roleRelevance: {
+      data: "Relevant to DA/DE: automated portfolio pipeline, logging, and AWS scheduling",
+      finance: "Relevant to FP&A: risk-based allocation and portfolio performance tracking"
+    },
     roles: ["data", "finance"],
     stack: ["Python", "Upbit API", "AWS", "Portfolio Analytics"],
     ownership: [
@@ -611,6 +858,10 @@ export const projects: Project[] = [
     description:
       "This personal project focused on execution modeling across fragmented venues, combining market-microstructure logic, back-end data processing, and finance-oriented cost minimization in a reproducible backtest workflow.",
     featured: false,
+    roleRelevance: {
+      data: "Relevant to DA/DE: backtesting workflow and market-data preprocessing",
+      finance: "Relevant to FP&A: execution cost analysis and trading-efficiency logic"
+    },
     roles: ["data", "finance"],
     stack: ["Python", "Data Science", "Backtesting", "Execution Analytics"],
     ownership: [
@@ -659,6 +910,10 @@ export const projects: Project[] = [
     description:
       "This Spring 2026 Foundations of Data Science project at NYU Tandon explored whether daily macroeconomic news sentiment could help explain next-day S&P 500 direction. I framed it honestly as a course project, but used it to demonstrate API-based data collection, time-series data preparation, leakage-aware feature engineering, and uncertainty-aware statistical modeling.",
     featured: false,
+    roleRelevance: {
+      data: "Relevant to DA/DE: API collection, time-series joins, and model-ready dataset creation",
+      finance: "Relevant to FP&A: finance data interpretation under uncertainty"
+    },
     roles: ["data", "finance"],
     stack: [
       "Data Analytics",
@@ -776,23 +1031,23 @@ export const projects: Project[] = [
         ]
       },
       {
-        title: "Result and Recruiter Takeaway",
+        title: "Result",
         objectiveLabel: "Interpretation",
         objective:
-          "Summarize the project honestly as a course project while showing recruiter-relevant data skills.",
-        constraintsLabel: "What I avoided",
+          "This project tested whether daily macroeconomic news sentiment was associated with next-day S&P 500 return direction.",
+        constraintsLabel: "Analytical framing",
         constraints: [
-          "Did not present the project as a production trading system",
-          "Did not overclaim predictive power from a classroom analysis",
-          "Kept the focus on workflow quality, modeling discipline, and interpretation"
+          "Framed the project as a course-based statistical analysis rather than a production trading system",
+          "Focused on workflow quality, time-series alignment, and uncertainty-aware interpretation",
+          "Avoided overstating predictive power from a classroom dataset and model setup"
         ],
         approachLabel: "Main takeaway",
         approach: [
           "Tested whether positive macro news sentiment was associated with a higher probability of a positive next-day S&P 500 return.",
-          "Used the project to show how alternative financial data can be collected, transformed, aligned, and analyzed under uncertainty.",
-          "Framed the outcome as an analytical workflow demonstration with DA and DE relevance rather than a finished alpha engine."
+          "Showed how alternative financial data can be collected, transformed, aligned, and analyzed under uncertainty.",
+          "Demonstrated a full workflow from raw API and price data to a clean analytical dataset and interpretable statistical output."
         ],
-        resultsLabel: "Recruiter signal",
+        resultsLabel: "Key outcomes",
         results: [
           {
             label: "Question tested",
@@ -807,7 +1062,7 @@ export const projects: Project[] = [
           {
             label: "Why it matters",
             value: "raw API to model-ready dataset",
-            note: "This course project demonstrates my ability to move from raw API and market data to a clean analytical dataset, then use statistical modeling to evaluate a finance-related question under uncertainty."
+            note: "The project showed how raw API and market data can be transformed into a clean analytical dataset and used to evaluate a finance-related question with statistical discipline."
           }
         ]
       }
@@ -912,6 +1167,10 @@ export const projects: Project[] = [
     description:
       "This academic project focused on turning business rules into optimization models for S&OP-style planning, ingredient cost minimization, and marketing resource allocation.",
     featured: false,
+    roleRelevance: {
+      data: "Relevant to DA/DE: optimization modeling with Excel Solver and Python PuLP",
+      finance: "Relevant to FP&A: cost minimization and resource allocation under constraints"
+    },
     roles: ["data"],
     stack: ["Python PuLP", "Excel Solver", "Linear Programming", "Optimization"],
     ownership: [
@@ -1044,6 +1303,10 @@ export const projects: Project[] = [
     description:
       "This project highlights backend orchestration, AI-agent integration, and practical low-latency design for an accessibility use case.",
     featured: false,
+    roleRelevance: {
+      data: "Relevant to DA/DE: real-time pipeline orchestration and backend data flow",
+      product: "Relevant to Product: accessibility workflow and multi-agent service design"
+    },
     roles: ["data", "product"],
     stack: ["Python", "FastAPI", "WebSocket", "Gemini Live", "Google ADK"],
     ownership: [
